@@ -5,33 +5,21 @@ enable-magisk-update = false   # set this to false if you do not want to receive
 
 # you can use rvmm-config-gen to generate a config
 
-direct-dlurl = "46.2.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024602030 47.0.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024700030 47.4.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024704030"
+[TikTok-IcySymmetra]
 app-name = "TikTok Fugy"
 patches-source = "icysymmetra/tiktok-patches-for-morphe"
 cli-source = "MorpheApp/morphe-cli"
-rv-brand = "IcySymmetra"
+rv-brand = "Fugy"
+patches-version = "v0.10.0"
+version = "47.4.3"
 build-mode = "apk"
 arch = "all"
 pkg-name = "com.zhiliaoapp.musically"
-direct-dlurl = "46.2.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024602030 47.0.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024700030"
+direct-dlurl = "46.2.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024602030 47.0.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024700030 47.4.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024704030"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/"
 uptodown-dlurl = "https://tiktok.en.uptodown.com/android"
 apkcombo-dlurl = "https://apkcombo.com/tiktok/com.zhiliaoapp.musically"
 gplay-dlurl = "com.zhiliaoapp.musically"
-included-patches = "'SIM spoof' 'Hide floating promotions'"
-patcher-args = "-e 'Change app name' -OappName='Tik Tok Fugy' -e 'Custom launcher icon' -OiconPicture=icon.png"
-
-[TikTok-NexAlloy]
-app-name = "TikTok Fugy"
-patcher = "lspatch"
-module-source = "gnadgnaoh/SexAlloy"
-module-version = "v1.0"
-rv-brand = "NexAlloy"
-build-mode = "apk"
-arch = "all"
-# the module hooks at runtime, so it rides on whatever version a mirror has
-version = "latest"
-apkmirror-dlurl = "https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/"
-uptodown-dlurl = "https://tiktok.en.uptodown.com/android"
-apkcombo-dlurl = "https://apkcombo.com/tiktok/com.zhiliaoapp.musically"
-gplay-dlurl = "com.zhiliaoapp.musically"
+included-patches = "'SIM spoof' 'Region spoof' 'Hide floating promotions' 'AMOLED dark theme' 'Skip first-launch setup'"
+# -O must come right after its own -e. Icon: square PNG 432-1024 px in the repo root
+patcher-args = "-e 'Accent color' -OaccentColor='#2D7FF9' -e 'Change app name' -OappName='Tik Tok Fugy' -e 'Custom launcher icon' -OiconPicture=icon.png"
