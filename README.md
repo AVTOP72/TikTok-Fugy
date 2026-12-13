@@ -5,7 +5,7 @@ Two patched builds of TikTok, made with different tooling. Both are published in
 | APK | Source | Tooling | Built against |
 | --- | --- | --- | --- |
 | `tiktok-icysymmetra-…` | [tiktok-patches-for-morphe](https://github.com/icysymmetra/tiktok-patches-for-morphe) | Morphe | 46.2.3 |
-| `tiktok-nexalloy-…` | [SexAlloy](https://github.com/gnadgnaoh/SexAlloy) | LSPatch | whatever version is current |
+| `tiktok-nexalloy-…` | [Normal](https://github.com/gnadgnaoh/SexAlloy) | LSPatch | whatever version is current |
 
 Each is a universal APK covering `arm64-v8a` and `armeabi-v7a`, so there is nothing to choose between.
 
