@@ -5,8 +5,8 @@ enable-magisk-update = false   # set this to false if you do not want to receive
 
 # you can use rvmm-config-gen to generate a config
 
-[TikTok-IcySymmetra]
-app-name = "TikTok"
+direct-dlurl = "46.2.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024602030 47.0.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024700030 47.4.3=https://d.apkpure.com/b/APK/com.zhiliaoapp.musically?versionCode=2024704030"
+app-name = "TikTok Fugy"
 patches-source = "icysymmetra/tiktok-patches-for-morphe"
 cli-source = "MorpheApp/morphe-cli"
 rv-brand = "IcySymmetra"
@@ -19,9 +19,10 @@ uptodown-dlurl = "https://tiktok.en.uptodown.com/android"
 apkcombo-dlurl = "https://apkcombo.com/tiktok/com.zhiliaoapp.musically"
 gplay-dlurl = "com.zhiliaoapp.musically"
 included-patches = "'SIM spoof' 'Hide floating promotions'"
+patcher-args = "-e 'Change app name' -OappName='Tik Tok Fugy' -e 'Custom launcher icon' -OiconPicture=icon.png"
 
 [TikTok-NexAlloy]
-app-name = "TikTok"
+app-name = "TikTok Fugy"
 patcher = "lspatch"
 module-source = "gnadgnaoh/SexAlloy"
 module-version = "v1.0"
