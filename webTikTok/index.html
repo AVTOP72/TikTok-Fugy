@@ -3,270 +3,1627 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tik Tok Fugy</title>
-<meta name="description" content="Присоединяйтесь к Discord серверу Tik Tok Fugy и скачайте приложение.">
+<title>Tik Tok Fugy: мод TikTok для Android</title>
+<meta name="description" content="Присоединяйтесь к Discord серверу Tik Tok Fugy и скачайте приложение: скачивание без водяного знака, режим призрака, смена региона, чистая лента.">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#05060d">
-<meta property="og:title" content="Tik Tok Fugy">
-<meta property="og:description" content="Присоединяйтесь к Discord серверу и скачайте приложение.">
-<meta property="og:image" content="logo.png">
+<link rel="canonical" href="https://avtop72.github.io/TikTok-Fugy/webTikTok/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tik Tok Fugy">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Tik Tok Fugy: мод TikTok для Android">
+<meta property="og:description" content="Скачайте приложение и присоединяйтесь к Discord серверу.">
+<meta property="og:url" content="https://avtop72.github.io/TikTok-Fugy/webTikTok/">
+<meta property="og:image" content="https://avtop72.github.io/TikTok-Fugy/webTikTok/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tik Tok Fugy",
+  "operatingSystem": "Android 7.0+",
+  "applicationCategory": "MultimediaApplication",
+  "softwareVersion": "47.4.3",
+  "fileSize": "481MB",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://avtop72.github.io/TikTok-Fugy/webTikTok/og.png",
+  "url": "https://avtop72.github.io/TikTok-Fugy/webTikTok/"
+}
+</script>
+<script>
+  // Тема до отрисовки, чтобы страница не мигала
+  (function(){var t=null;try{t=localStorage.getItem("fugy-theme")}catch(e){}
+  if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}
+  document.documentElement.setAttribute("data-theme",t)})();
+</script>
 <style>
-  :root {
-    --asphalt: #05060d;
-    --flag: #f3f6ff;
-    --chrome: #98a1b8;
-    --blue: #2b59ff;
-    --blue-hi: #4a73ff;
-    --blue-glow: rgba(43, 89, 255, .55);
-    --display: "Unbounded", "Arial Black", system-ui, sans-serif;
-    --text: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
+:root {
+  --blue: #2b59ff;
+  --blue-hi: #4a73ff;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --text-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+  --radius: 22px;
+  --nav-h: 64px;
+  color-scheme: dark;
+}
+:root,
+:root[data-theme="dark"] {
+  --bg: #05060d;
+  --bg-2: #090b16;
+  --panel: rgba(255, 255, 255, .045);
+  --panel-solid: #0d1020;
+  --line: rgba(255, 255, 255, .10);
+  --line-strong: rgba(255, 255, 255, .22);
+  --text: #f3f6ff;
+  --mute: #98a1b8;
+  --glow: rgba(43, 89, 255, .55);
+  --glow-soft: rgba(43, 89, 255, .28);
+  --checker: rgba(255, 255, 255, .09);
+  --nav-bg: rgba(5, 6, 13, .72);
+  --good: #3ddc97;
+  --screen: #0a0c16;
+  --screen-row: rgba(255, 255, 255, .06);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --blue: #1f4bff;
+  --blue-hi: #3a62ff;
+  --bg: #f4f6fc;
+  --bg-2: #ebeff9;
+  --panel: rgba(255, 255, 255, .78);
+  --panel-solid: #ffffff;
+  --line: rgba(10, 16, 40, .11);
+  --line-strong: rgba(10, 16, 40, .26);
+  --text: #0b0f1f;
+  --mute: #566080;
+  --glow: rgba(31, 75, 255, .32);
+  --glow-soft: rgba(31, 75, 255, .16);
+  --checker: rgba(10, 16, 40, .07);
+  --nav-bg: rgba(244, 246, 252, .78);
+  --good: #0f9d63;
+  --screen: #ffffff;
+  --screen-row: rgba(10, 16, 40, .06);
+}
 
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+* { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--text-font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color .3s, color .3s;
+}
+img, svg { max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    background: var(--asphalt);
-    color: var(--flag);
-    font-family: var(--text);
-    font-size: 1rem;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+:focus-visible { outline: 3px solid var(--blue-hi); outline-offset: 3px; border-radius: 8px; }
+.skip {
+  position: fixed; left: 12px; top: -60px; z-index: 200;
+  padding: 10px 16px; border-radius: 12px; background: var(--blue); color: #fff; text-decoration: none;
+  transition: top .2s;
+}
+.skip:focus { top: 12px; }
 
-  /* Клетчатый флаг: фон страницы, тает к низу */
-  .flag {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      conic-gradient(#fff 25%, transparent 0 50%, #fff 0 75%, transparent 0) 0 0 / 72px 72px;
-    opacity: .09;
-    transform: perspective(700px) rotateX(38deg) scale(1.6) translateY(-12%);
-    transform-origin: 50% 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 62%);
-            mask-image: linear-gradient(to bottom, #000 0%, transparent 62%);
-  }
-  .halo {
-    position: fixed;
-    z-index: 0;
-    pointer-events: none;
-    left: 50%;
-    top: 0;
-    width: 140vmax;
-    height: 70vmax;
-    transform: translate(-50%, -38%);
-    background: radial-gradient(closest-side, rgba(43, 89, 255, .30), transparent 70%);
-  }
+/* ---------- Фон ---------- */
+.flag {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: conic-gradient(var(--checker) 25%, transparent 0 50%, var(--checker) 0 75%, transparent 0) 0 0 / 76px 76px;
+  transform: perspective(760px) rotateX(40deg) scale(1.7) translateY(-14%);
+  transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 60%);
+          mask-image: linear-gradient(to bottom, #000 0%, transparent 60%);
+}
+.halo {
+  position: fixed; z-index: 0; pointer-events: none;
+  left: 50%; top: 0; width: 150vmax; height: 72vmax;
+  transform: translate(-50%, -40%);
+  background: radial-gradient(closest-side, var(--glow-soft), transparent 70%);
+}
+.progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120;
+  background: linear-gradient(90deg, var(--blue), var(--blue-hi));
+  transform-origin: 0 50%; transform: scaleX(0);
+}
 
-  main {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 460px);
-    margin: 0 auto;
-    padding: max(36px, env(safe-area-inset-top)) 22px max(40px, env(safe-area-inset-bottom));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
+/* ---------- Шапка ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+          backdrop-filter: saturate(160%) blur(16px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+  height: calc(var(--nav-h) + env(safe-area-inset-top));
+}
+.nav-in {
+  width: min(100% - 32px, 1160px); height: var(--nav-h); margin: 0 auto;
+  display: flex; align-items: center; gap: 14px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap;
+  font-family: var(--display); font-weight: 700; font-size: .98rem; letter-spacing: -.01em;
+}
+.brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 6px 20px -6px var(--glow); }
+.links { display: none; margin-left: 18px; gap: 4px; }
+.links a {
+  padding: 8px 12px; border-radius: 10px; text-decoration: none; color: var(--mute);
+  font-weight: 600; font-size: .94rem; transition: color .2s, background-color .2s;
+}
+.links a:hover { color: var(--text); background: var(--panel); }
+.links a[aria-current="true"] { color: var(--text); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.nav-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  min-width: 42px; height: 42px; padding: 0 12px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--panel); border: 1px solid var(--line); font-weight: 700; font-size: .85rem;
+  transition: border-color .2s, background-color .2s;
+}
+.icon-btn:hover { border-color: var(--line-strong); }
+.icon-btn svg { width: 19px; height: 19px; }
+.theme-sun { display: none; }
+:root[data-theme="light"] .theme-sun { display: block; }
+:root[data-theme="light"] .theme-moon { display: none; }
+.btn.nav-cta { display: none; }
+@media (min-width: 640px) { .btn.nav-cta { display: inline-flex; } }
+.burger { display: inline-flex; }
+.menu {
+  position: fixed; inset: calc(var(--nav-h) + env(safe-area-inset-top)) 0 auto 0; z-index: 99;
+  background: var(--panel-solid); border-bottom: 1px solid var(--line);
+  padding: 10px 16px 18px; display: grid; gap: 2px;
+  transform: translateY(-8px); opacity: 0; visibility: hidden; transition: .22s;
+}
+.menu.open { transform: none; opacity: 1; visibility: visible; }
+.menu a { padding: 14px 10px; text-decoration: none; font-weight: 700; border-radius: 12px; }
+.menu a:hover { background: var(--panel); }
 
-  /* Логотип */
-  .logo {
-    width: 168px;
-    height: 168px;
-    border-radius: 29%;
-    display: block;
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, .10),
-      0 18px 60px -8px var(--blue-glow),
-      0 0 90px -20px var(--blue-glow);
-    animation: ignite 1.5s cubic-bezier(.2, .7, .2, 1) both;
-  }
-  @keyframes ignite {
-    from { opacity: 0; transform: scale(.88); box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 0 0 0 transparent; }
-    to   { opacity: 1; transform: scale(1); }
-  }
+@media (min-width: 900px) {
+  .links { display: flex; }
+  .burger { display: none; }
+  .menu { display: none; }
+}
 
-  h1 {
-    margin: 34px 0 0;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.45rem, 6.4vw, 2rem);
-    line-height: 1.18;
-    letter-spacing: -.01em;
-    text-wrap: balance;
-  }
-  .lead {
-    margin: 12px 0 0;
-    color: var(--chrome);
-    max-width: 32ch;
-    text-wrap: balance;
-  }
+/* ---------- Общие блоки ---------- */
+main { position: relative; z-index: 1; }
+.wrap { width: min(100% - 40px, 1160px); margin: 0 auto; }
+section { padding: 84px 0 0; }
+.sec-head { max-width: 720px; margin-bottom: 36px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  font-family: var(--mono); font-size: .8rem; color: var(--blue-hi); letter-spacing: .04em;
+}
+.kicker::before { content: ""; width: 26px; height: 8px; border-radius: 2px;
+  background: conic-gradient(var(--text) 25%, transparent 0 50%, var(--text) 0 75%, transparent 0) 0 0 / 8px 8px; opacity: .85; }
+h2 {
+  font-family: var(--display); font-weight: 700; letter-spacing: -.02em;
+  font-size: clamp(1.55rem, 4.6vw, 2.5rem); line-height: 1.14; text-wrap: balance;
+}
+.sec-head p { margin-top: 14px; color: var(--mute); font-size: 1.05rem; text-wrap: pretty; }
 
-  /* QR-код */
-  .qr {
-    margin-top: 26px;
-    padding: 12px;
-    border-radius: 26px;
-    background: #fff;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 70px -18px var(--blue-glow);
-    line-height: 0;
-  }
-  .qr img {
-    width: min(62vw, 244px);
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 16px;
-  }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px; border-radius: 16px; border: 1px solid transparent;
+  font-weight: 700; text-decoration: none; transition: background-color .2s, border-color .2s, transform .12s, box-shadow .2s;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-primary {
+  background: var(--blue); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 14px 40px -12px var(--glow);
+}
+.btn-primary:hover { background: var(--blue-hi); }
+.btn-ghost { border-color: var(--line-strong); background: transparent; }
+.btn-ghost:hover { background: var(--panel); }
+.btn:active { transform: scale(.98); }
+.btn-lg { min-height: 66px; font-family: var(--display); font-size: 1.1rem; font-weight: 600; width: 100%; border-radius: 18px; }
+.btn-sm { min-height: 40px; padding: 0 16px; border-radius: 12px; font-size: .9rem; }
 
-  .ghost {
-    margin-top: 18px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 0 22px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, .22);
-    color: var(--flag);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color .2s, border-color .2s;
-  }
-  .ghost:hover { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .4); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line); font-size: .82rem; font-weight: 700; color: var(--mute);
+}
+.chip b { color: var(--text); font-weight: 700; }
 
-  /* Финишная черта между блоками */
-  .finish {
-    width: 100%;
-    height: 16px;
-    margin: 40px 0 36px;
-    border-radius: 3px;
-    background:
-      conic-gradient(var(--flag) 25%, #111522 0 50%, var(--flag) 0 75%, #111522 0) 0 0 / 16px 16px;
-    opacity: .9;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-            mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-  }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
 
-  /* Кнопка скачивания */
-  .download {
-    width: 100%;
-    min-height: 66px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    border-radius: 18px;
-    background: var(--blue);
-    color: #fff;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.12rem;
-    text-decoration: none;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, .28),
-      0 14px 40px -10px var(--blue-glow);
-    transition: background-color .2s, transform .12s;
-  }
-  .download:hover { background: var(--blue-hi); }
-  .download:active { transform: scale(.98); }
-  .download svg { width: 24px; height: 24px; flex: none; }
+/* ---------- Hero ---------- */
+.hero { padding-top: calc(var(--nav-h) + 40px); text-align: center; }
+.hero-in { width: min(100% - 40px, 520px); margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.logo {
+  width: 168px; height: 168px; border-radius: 29%; display: block;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 18px 60px -8px var(--glow), 0 0 90px -20px var(--glow);
+  animation: ignite 1.5s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes ignite { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
+.hero h1 {
+  margin-top: 32px; font-family: var(--display); font-weight: 700; letter-spacing: -.015em;
+  font-size: clamp(1.5rem, 6.6vw, 2.15rem); line-height: 1.16; text-wrap: balance;
+}
+.lead { margin-top: 12px; color: var(--mute); max-width: 34ch; text-wrap: balance; }
+.qr-card {
+  margin-top: 26px; padding: 12px; border-radius: 26px; background: #fff; line-height: 0;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 24px 70px -18px var(--glow);
+}
+.qr-card img { width: min(62vw, 244px); height: auto; aspect-ratio: 1; border-radius: 16px; }
+.invite { margin-top: 18px; }
+.finish {
+  width: 100%; height: 16px; margin: 40px 0 34px; border-radius: 3px; opacity: .9;
+  background: conic-gradient(#f3f6ff 25%, #111522 0 50%, #f3f6ff 0 75%, #111522 0) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+:root[data-theme="light"] .finish { background: conic-gradient(#0b0f1f 25%, #dfe4f2 0 50%, #0b0f1f 0 75%, #dfe4f2 0) 0 0 / 16px 16px; }
+.dl-card { width: 100%; padding: 18px; text-align: left; }
+.dl-card .chips { justify-content: center; margin-bottom: 16px; }
+.dl-meta { margin-top: 14px; text-align: center; font-weight: 700; font-size: .95rem; min-height: 1.5em; }
+.dl-note { margin: 6px auto 0; max-width: 40ch; text-align: center; color: var(--mute); font-size: .9rem; text-wrap: balance; }
+.dl-alt { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: .9rem; }
+.dl-alt a { color: var(--mute); text-decoration: underline; text-underline-offset: 3px; }
+.dl-alt a:hover { color: var(--text); }
 
-  .meta {
-    margin: 14px 0 0;
-    min-height: 1.5em;
-    color: var(--flag);
-    font-weight: 600;
-    font-size: .95rem;
-  }
-  .note {
-    margin: 6px 0 0;
-    max-width: 36ch;
-    color: var(--chrome);
-    font-size: .9rem;
-    text-wrap: balance;
-  }
+/* ---------- Статистика ---------- */
+.stats { padding-top: 64px; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stat { padding: 22px 18px; text-align: left; }
+.stat b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 5vw, 2rem); letter-spacing: -.02em; }
+.stat span { display: block; margin-top: 4px; color: var(--mute); font-size: .9rem; }
+@media (min-width: 760px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
 
-  a:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-  }
+/* ---------- Возможности + телефон ---------- */
+.feat { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+.feat > div { min-width: 0; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; margin: 0 -20px; padding-inline: 20px; scroll-snap-type: x proximity; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; scroll-snap-align: start; position: relative; overflow: hidden;
+  min-height: 46px; padding: 0 16px; border-radius: 14px; background: var(--panel);
+  border: 1px solid var(--line); font-weight: 700; font-size: .92rem; white-space: nowrap; color: var(--mute);
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.tab[aria-selected="true"] { color: var(--text); border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.tab i {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--blue-hi);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+.tab[aria-selected="true"].run i { animation: tabrun 6s linear forwards; }
+@keyframes tabrun { to { transform: scaleX(1); } }
+.feat-detail { padding: 26px; }
+.feat-num { font-family: var(--mono); font-size: .82rem; color: var(--blue-hi); }
+.feat-detail h3 { margin-top: 8px; font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.65rem); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.feat-detail p { margin-top: 12px; color: var(--mute); text-wrap: pretty; }
+.feat-detail ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.feat-detail li { position: relative; padding-left: 26px; font-size: .96rem; }
+.feat-detail li::before {
+  content: ""; position: absolute; left: 0; top: .42em; width: 14px; height: 14px; border-radius: 4px;
+  background: conic-gradient(var(--blue) 25%, transparent 0 50%, var(--blue) 0 75%, transparent 0) 0 0 / 7px 7px; box-shadow: 0 0 0 1px var(--blue) inset;
+}
+.feat-where { margin-top: 18px; font-family: var(--mono); font-size: .8rem; color: var(--mute); }
+.feat-where b { color: var(--text); font-weight: 600; }
+.feat-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+@media (min-width: 980px) {
+  .feat { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+  .tabs { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+  .feat-stage { position: sticky; top: calc(var(--nav-h) + 28px); }
+}
 
-  @media (min-width: 700px) {
-    main { padding-top: 64px; }
-    .logo { width: 196px; height: 196px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .logo { animation: none; }
-    .download, .ghost { transition: none; }
-  }
+.phone {
+  position: relative; width: 284px; aspect-ratio: 9 / 18.6; padding: 11px; border-radius: 46px;
+  background: linear-gradient(160deg, #2a2f45, #0c0e19 55%, #1b1f33);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 90px -30px var(--glow), 0 0 80px -30px var(--glow);
+}
+.phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 11px; height: 11px; border-radius: 50%; transform: translateX(-50%); background: #05060b; z-index: 3; box-shadow: 0 0 0 2px rgba(255,255,255,.06); }
+.screen {
+  position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: var(--screen);
+  display: flex; flex-direction: column; padding: 38px 14px 16px; transition: background-color .3s;
+  color: var(--text);
+}
+.screen > img.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+.s-top { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .92rem; }
+.s-top svg { width: 16px; height: 16px; opacity: .7; }
+.s-sub { margin-top: 2px; color: var(--mute); font-size: .72rem; }
+.s-list { margin-top: 14px; display: grid; gap: 8px; align-content: start; }
+.s-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 12px;
+  border-radius: 14px; background: var(--screen-row); font-size: .78rem; font-weight: 700; line-height: 1.25;
+  border: 1px solid transparent; transition: border-color .3s, background-color .3s;
+}
+.s-row.hot { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 16%, transparent); }
+.tg { flex: none; width: 36px; height: 21px; border-radius: 99px; background: rgba(128,136,160,.45); position: relative; transition: background-color .35s; }
+.tg::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+.tg.on { background: var(--blue); }
+.tg.on::after { transform: translateX(15px); }
+.pill { flex: none; padding: 3px 10px; border-radius: 99px; background: color-mix(in srgb, var(--blue) 22%, transparent); color: var(--text); font-family: var(--mono); font-size: .7rem; }
+.sw { display: flex; gap: 6px; flex: none; }
+.sw u { width: 18px; height: 18px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+.sw u.sel { box-shadow: 0 0 0 2px var(--screen), 0 0 0 4px var(--text); }
+.s-foot { margin-top: auto; text-align: center; color: var(--mute); font-size: .66rem; }
+.stage-cap { color: var(--mute); font-size: .8rem; text-align: center; max-width: 30ch; }
+
+/* ---------- Каталог ---------- */
+.tools { display: grid; gap: 14px; margin-bottom: 22px; }
+.search {
+  display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 16px; border-radius: 16px;
+  background: var(--panel); border: 1px solid var(--line); transition: border-color .2s;
+}
+.search:focus-within { border-color: var(--blue); }
+.search svg { width: 20px; height: 20px; color: var(--mute); flex: none; }
+.search input { flex: 1; min-width: 0; height: 52px; background: none; border: 0; outline: 0; color: var(--text); font: inherit; }
+.search input::placeholder { color: var(--mute); }
+.filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; margin: 0 -20px; padding-inline: 20px; }
+.filters::-webkit-scrollbar { display: none; }
+.filter { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-weight: 700; font-size: .86rem; color: var(--mute); white-space: nowrap; }
+.filter[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.count { color: var(--mute); font-size: .9rem; }
+.grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.item { padding: 18px; display: flex; flex-direction: column; gap: 8px; transition: border-color .2s, transform .2s; }
+.item:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.item h3 { font-size: 1rem; line-height: 1.3; font-weight: 800; }
+.item p { color: var(--mute); font-size: .9rem; line-height: 1.5; }
+.badge { align-self: flex-start; margin-top: auto; padding: 3px 10px; border-radius: 99px; font-size: .74rem; font-weight: 800; border: 1px solid var(--line); color: var(--mute); }
+.badge.a { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.badge.d { color: var(--blue-hi); border-color: color-mix(in srgb, var(--blue-hi) 45%, transparent); }
+.more { margin-top: 20px; display: flex; justify-content: center; }
+.empty { padding: 28px; text-align: center; color: var(--mute); }
+.cat-note { margin-top: 18px; color: var(--mute); font-size: .92rem; }
+
+/* ---------- Установка ---------- */
+.steps { display: grid; gap: 12px; counter-reset: step; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.step { padding: 22px 20px; position: relative; }
+.step::before {
+  counter-increment: step; content: counter(step, decimal-leading-zero);
+  font-family: var(--mono); font-size: .85rem; color: var(--blue-hi);
+}
+.step h3 { margin-top: 10px; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+.step p { margin-top: 8px; color: var(--mute); font-size: .92rem; }
+.warn { margin-top: 14px; padding: 16px 18px; border-radius: 16px; border: 1px solid color-mix(in srgb, #ffb020 50%, transparent); background: color-mix(in srgb, #ffb020 10%, transparent); font-size: .94rem; }
+
+/* ---------- Обновления ---------- */
+.timeline { position: relative; display: grid; gap: 16px; padding-left: 26px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--blue), transparent); opacity: .5; }
+.rel { position: relative; padding: 20px; }
+.rel::before { content: ""; position: absolute; left: -25px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--bg), 0 0 18px var(--glow); }
+.rel-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.rel h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+.tag { padding: 3px 10px; border-radius: 99px; font-size: .74rem; font-weight: 800; background: var(--blue); color: #fff; }
+.rel time { color: var(--mute); font-size: .88rem; margin-left: auto; }
+.rel ul { margin: 14px 0 0; padding: 0 0 0 18px; display: grid; gap: 6px; color: var(--mute); font-size: .94rem; }
+.rel ul li::marker { color: var(--blue-hi); }
+.rel-foot { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Проверка файла ---------- */
+.verify { display: grid; gap: 12px; }
+@media (min-width: 860px) { .verify { grid-template-columns: 1fr 1fr; } }
+.hashbox { padding: 20px; }
+.hashbox h3 { font-size: 1rem; font-weight: 800; }
+.hashbox p { margin-top: 6px; color: var(--mute); font-size: .9rem; }
+.hash {
+  margin-top: 12px; display: flex; align-items: stretch; gap: 8px;
+}
+.hash code {
+  flex: 1; min-width: 0; padding: 12px 14px; border-radius: 12px; background: var(--screen-row); border: 1px solid var(--line);
+  font-family: var(--mono); font-size: .76rem; line-height: 1.5; word-break: break-all; user-select: all;
+}
+
+/* ---------- База знаний ---------- */
+.kb-list { display: grid; gap: 10px; }
+.q { padding: 0; overflow: hidden; }
+.q summary {
+  list-style: none; cursor: pointer; padding: 18px 20px; display: flex; align-items: center; gap: 14px; font-weight: 800; line-height: 1.35;
+}
+.q summary::-webkit-details-marker { display: none; }
+.q summary::after {
+  content: ""; margin-left: auto; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute);
+  transform: rotate(45deg); transition: transform .25s; margin-top: -4px;
+}
+.q[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.q[open] { border-color: var(--line-strong); }
+.q .a { padding: 0 20px 20px; color: var(--mute); display: grid; gap: 10px; text-wrap: pretty; }
+.q .a b { color: var(--text); }
+.q .a ol, .q .a ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.q .a code { font-family: var(--mono); font-size: .85em; padding: 1px 6px; border-radius: 6px; background: var(--screen-row); color: var(--text); }
+.kb-tag { flex: none; padding: 2px 9px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); color: var(--mute); font-size: .72rem; font-weight: 800; }
+
+/* ---------- О проекте ---------- */
+.about { display: grid; gap: 12px; }
+@media (min-width: 860px) { .about { grid-template-columns: repeat(3, 1fr); } }
+.about .card { padding: 24px; }
+.about h3 { font-size: 1.05rem; font-weight: 800; }
+.about p { margin-top: 10px; color: var(--mute); font-size: .94rem; }
+.about ul { margin: 12px 0 0; padding-left: 18px; color: var(--mute); display: grid; gap: 6px; font-size: .94rem; }
+.about a { color: var(--blue-hi); text-underline-offset: 3px; }
+.final { text-align: center; }
+.final .dl-card { margin: 28px auto 0; max-width: 520px; }
+
+/* ---------- Подвал ---------- */
+footer { position: relative; z-index: 1; margin-top: 90px; border-top: 1px solid var(--line); padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
+.foot { display: grid; gap: 28px; }
+@media (min-width: 860px) { .foot { grid-template-columns: 1.4fr 1fr 1fr; } }
+.foot p { color: var(--mute); font-size: .9rem; max-width: 46ch; }
+.foot h4 { margin: 0 0 10px; font-size: .82rem; font-family: var(--mono); color: var(--mute); font-weight: 500; letter-spacing: .05em; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot a { text-decoration: none; font-weight: 600; font-size: .94rem; }
+.foot a:hover { color: var(--blue-hi); }
+.legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--mute); font-size: .82rem; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 150; transform: translate(-50%, 20px);
+  padding: 12px 18px; border-radius: 14px; background: var(--text); color: var(--bg); font-weight: 700; font-size: .92rem;
+  opacity: 0; pointer-events: none; transition: .25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (min-width: 700px) {
+  section { padding-top: 110px; }
+  .hero-in { width: min(100% - 40px, 540px); }
+  .logo { width: 196px; height: 196px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .logo { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .tab[aria-selected="true"].run i { animation: none; }
+  * { transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
-<body>
-  <div class="flag" aria-hidden="true"></div>
-  <div class="halo" aria-hidden="true"></div>
+<body id="body">
+<a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="flag" aria-hidden="true"></div>
+<div class="halo" aria-hidden="true"></div>
 
-  <main>
-    <img class="logo" src="logo.png" width="168" height="168" alt="Логотип Tik Tok Fugy: нота TikTok на клетчатом флаге">
-
-    <h1>Присоединяйтесь к Discord серверу</h1>
-    <p class="lead">Наведите камеру телефона на QR-код.</p>
-
-    <div class="qr">
-      <img src="qr.png" width="244" height="244" alt="QR-код для входа на Discord сервер">
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Tik Tok Fugy">
+      <img src="favicon.png" width="34" height="34" alt="">
+      <span>Tik Tok Fugy</span>
+    </a>
+    <nav class="links" aria-label="Основная навигация" id="links">
+      <a href="#features" data-i18n="nav_features">Возможности</a>
+      <a href="#catalog" data-i18n="nav_catalog">Каталог</a>
+      <a href="#install" data-i18n="nav_install">Установка</a>
+      <a href="#updates" data-i18n="nav_updates">Обновления</a>
+      <a href="#kb" data-i18n="nav_kb">База знаний</a>
+      <a href="#about" data-i18n="nav_about">О проекте</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="lang" type="button" aria-label="Language">RU</button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Тема оформления">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm nav-cta js-dl" href="https://github.com/AVTOP72/TikTok-Fugy/releases/latest" data-i18n="nav_download">Скачать</a>
+      <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Меню">
+  <a href="#features" data-i18n="nav_features">Возможности</a>
+  <a href="#catalog" data-i18n="nav_catalog">Каталог</a>
+  <a href="#install" data-i18n="nav_install">Установка</a>
+  <a href="#updates" data-i18n="nav_updates">Обновления</a>
+  <a href="#kb" data-i18n="nav_kb">База знаний</a>
+  <a href="#about" data-i18n="nav_about">О проекте</a>
+</nav>
 
-    <a class="ghost" href="https://discord.gg/kqeT2VXfn" target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.3A17 17 0 0 0 15.5 4l-.2.4a15.600 15.600 0 0 1 3.800 1.900 14.700 14.700 0 0 0-13.200 0A15.600 15.600 0 0 1 9.700 4.400L9.500 4a17 17 0 0 0-4.200 1.300C2.600 9.300 1.900 13.200 2.300 17a17 17 0 0 0 5.200 2.600l1.100-1.800a11 11 0 0 1-1.700-.8l.4-.3a12.200 12.200 0 0 0 10.400 0l.4.300c-.5.300-1.100.6-1.700.8l1.100 1.800A17 17 0 0 0 21.700 17c.5-4.400-.8-8.300-2-11.700ZM9.400 14.700c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Zm5.200 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Z"/></svg>
-      Открыть приглашение
-    </a>
+<main id="main">
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <img class="logo" src="logo.png" width="168" height="168" alt="Логотип Tik Tok Fugy: нота TikTok на клетчатом флаге" data-i18n-alt="logo_alt">
+      <h1 data-i18n="h1">Присоединяйтесь к Discord серверу</h1>
+      <p class="lead" data-i18n="lead">Наведите камеру телефона на QR-код.</p>
+      <div class="qr-card"><img src="qr.png" width="244" height="244" alt="QR-код для входа на Discord сервер" data-i18n-alt="qr_alt"></div>
+      <a class="btn btn-ghost invite" href="https://discord.gg/kqeT2VXfn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.3A17 17 0 0 0 15.5 4l-.2.4a15.600 15.600 0 0 1 3.800 1.900 14.700 14.700 0 0 0-13.200 0A15.600 15.600 0 0 1 9.700 4.400L9.500 4a17 17 0 0 0-4.200 1.300C2.600 9.300 1.900 13.200 2.300 17a17 17 0 0 0 5.200 2.600l1.100-1.800a11 11 0 0 1-1.700-.8l.4-.3a12.200 12.200 0 0 0 10.400 0l.4.300c-.5.300-1.100.6-1.700.8l1.100 1.800A17 17 0 0 0 21.700 17c.5-4.400-.8-8.300-2-11.700ZM9.400 14.700c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Zm5.200 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Z"/></svg>
+        <span data-i18n="invite">Открыть приглашение</span>
+      </a>
 
-    <div class="finish" aria-hidden="true"></div>
+      <div class="finish" aria-hidden="true"></div>
 
-    <a id="download" class="download" href="https://github.com/AVTOP72/TikTok-Fugy/releases/latest" download>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
-      Скачать APK
-    </a>
-    <p id="meta" class="meta" aria-live="polite"></p>
-    <p class="note">Перед установкой удалите обычный TikTok и разрешите установку из неизвестных источников.</p>
-  </main>
+      <div class="card dl-card" id="download">
+        <div class="chips">
+          <span class="chip"><b>v47.4.3</b></span>
+          <span class="chip"><b>Android 7.0+</b></span>
+          <span class="chip"><b>arm64 · armv7</b></span>
+          <span class="chip"><b class="js-size">481 МБ</b></span>
+        </div>
+        <a class="btn btn-primary btn-lg js-dl" href="https://github.com/AVTOP72/TikTok-Fugy/releases/latest" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span data-i18n="download_apk">Скачать APK</span>
+        </a>
+        <p class="dl-meta js-meta" aria-live="polite"></p>
+        <p class="dl-note" data-i18n="dl_note">Перед установкой удалите обычный TikTok и разрешите установку из неизвестных источников.</p>
+        <div class="dl-alt">
+          <a href="https://github.com/AVTOP72/TikTok-Fugy/releases" target="_blank" rel="noopener" data-i18n="all_releases">Все релизы</a>
+          <a href="#install" data-i18n="how_install">Как установить</a>
+          <a href="#verify" data-i18n="check_file">Проверить файл</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats" aria-label="Коротко о сборке">
+    <div class="wrap stat-grid">
+      <div class="card stat reveal"><b>124</b><span data-i18n="st_patches">патча в сборке</span></div>
+      <div class="card stat reveal"><b>47.4.3</b><span data-i18n="st_base">версия TikTok в основе</span></div>
+      <div class="card stat reveal"><b>7.0+</b><span data-i18n="st_android">версия Android</span></div>
+      <div class="card stat reveal"><b class="js-build">Build 1</b><span data-i18n="st_build">последняя сборка</span></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" data-i18n="k_features">01 / ВОЗМОЖНОСТИ</div>
+        <h2 data-i18n="h_features">Чего не хватает в оригинале</h2>
+        <p data-i18n="p_features">Восемь главных функций. Все они включаются в настройках Metra внутри приложения.</p>
+      </div>
+      <div class="feat">
+        <div>
+          <div class="tabs" id="feat-tabs" role="tablist" aria-label="Возможности"></div>
+          <div class="card feat-detail" id="feat-detail" role="tabpanel" style="margin-top:14px"></div>
+        </div>
+        <div class="feat-stage">
+          <div class="phone" aria-hidden="true"><div class="screen" id="screen"></div></div>
+          <p class="stage-cap" data-i18n="stage_cap">Схема настроек Metra, не скриншот. Названия пунктов в приложении на английском.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATALOG ===== -->
+  <section id="catalog">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" data-i18n="k_catalog">02 / КАТАЛОГ</div>
+        <h2 data-i18n="h_catalog">Всё, что умеет сборка</h2>
+        <p data-i18n="p_catalog">Поиск по возможностям. Метка показывает, включено ли это сразу или переключается вручную.</p>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="cat-q" type="search" placeholder="Найти: скачивание, регион, комментарии…" data-i18n-ph="ph_cat" autocomplete="off">
+        </label>
+        <div class="filters" id="cat-filters" role="group" aria-label="Категории"></div>
+        <div class="count" id="cat-count" aria-live="polite"></div>
+      </div>
+      <div class="grid" id="cat-grid"></div>
+      <div class="more"><button class="btn btn-ghost" id="cat-more" type="button" hidden data-i18n="show_more">Показать ещё</button></div>
+      <p class="cat-note" data-i18n="cat_note">Это основные функции, всего в сборке 124 патча. Часть из них служебные и работает без переключателя.</p>
+    </div>
+  </section>
+
+  <!-- ===== INSTALL ===== -->
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" data-i18n="k_install">03 / УСТАНОВКА</div>
+        <h2 data-i18n="h_install">Установка за четыре шага</h2>
+        <p data-i18n="p_install">Root не нужен. Файл ставится как обычное приложение.</p>
+      </div>
+      <div class="steps">
+        <div class="card step reveal"><h3 data-i18n="s1_t">Скачайте APK</h3><p data-i18n="s1_d">Нажмите «Скачать APK» вверху страницы. Файл большой, лучше качать по Wi-Fi.</p></div>
+        <div class="card step reveal"><h3 data-i18n="s2_t">Удалите обычный TikTok</h3><p data-i18n="s2_d">У мода тот же пакет, но другая подпись, поэтому поверх оригинала он не встанет. Аккаунт хранится на сервере и не пропадёт.</p></div>
+        <div class="card step reveal"><h3 data-i18n="s3_t">Установите файл</h3><p data-i18n="s3_d">Откройте скачанный APK. Если телефон попросит, разрешите установку из этого источника.</p></div>
+        <div class="card step reveal"><h3 data-i18n="s4_t">Откройте Metra</h3><p data-i18n="s4_d">Настройки и конфиденциальность → пункт Metra вверху списка. Туда же ведёт долгое нажатие на «Для вас» над лентой.</p></div>
+      </div>
+      <div class="warn reveal" data-i18n="warn_install">Не обновляйте мод через Google Play: у него другая подпись, поэтому обновление из магазина не подойдёт. Новые версии выходят здесь, в разделе обновлений.</div>
+    </div>
+  </section>
+
+  <!-- ===== UPDATES ===== -->
+  <section id="updates">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" data-i18n="k_updates">04 / ОБНОВЛЕНИЯ</div>
+        <h2 data-i18n="h_updates">История сборок</h2>
+        <p data-i18n="p_updates">Список подтягивается из релизов GitHub, поэтому новая сборка появляется здесь сама.</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ===== VERIFY ===== -->
+  <section id="verify">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" data-i18n="k_verify">05 / ПРОВЕРКА</div>
+        <h2 data-i18n="h_verify">Убедитесь, что файл настоящий</h2>
+        <p data-i18n="p_verify">Сравните контрольную сумму скачанного файла с той, что указана здесь. Любая программа для проверки хэшей покажет SHA-256.</p>
+      </div>
+      <div class="verify">
+        <div class="card hashbox reveal">
+          <h3 data-i18n="v_file">SHA-256 файла</h3>
+          <p id="v-file-for" data-i18n="v_file_d">Для сборки Build 1, tiktok-fugy-v47.4.3-all.apk.</p>
+          <div class="hash"><code id="hash-file">5f8d91d18f5770a1f7b4107fada714c8d4aaba9e3021b61f7db266e6e0a25ac7</code><button class="icon-btn" type="button" data-copy="hash-file" data-i18n="copy">Копировать</button></div>
+        </div>
+        <div class="card hashbox reveal">
+          <h3 data-i18n="v_cert">SHA-256 сертификата подписи</h3>
+          <p data-i18n="v_cert_d">Одинаковый у всех сборок проекта: по нему Android понимает, что новая версия ставится поверх старой.</p>
+          <div class="hash"><code id="hash-cert">637c226c67aec0cdbc6f49cd476d5247f999122606286273e16233a913a088b4</code><button class="icon-btn" type="button" data-copy="hash-cert" data-i18n="copy">Копировать</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KB ===== -->
+  <section id="kb">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" data-i18n="k_kb">06 / БАЗА ЗНАНИЙ</div>
+        <h2 data-i18n="h_kb">Частые вопросы</h2>
+        <p data-i18n="p_kb">Установка, вход, регион, приватность. Если ответа нет, спросите на Discord сервере.</p>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="kb-q" type="search" placeholder="Например: не устанавливается, вход, регион…" data-i18n-ph="ph_kb" autocomplete="off">
+        </label>
+        <div class="filters" id="kb-filters" role="group" aria-label="Темы"></div>
+      </div>
+      <div class="kb-list" id="kb-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" data-i18n="k_about">07 / О ПРОЕКТЕ</div>
+        <h2 data-i18n="h_about">Открытая сборка и благодарности</h2>
+      </div>
+      <div class="about">
+        <div class="card reveal">
+          <h3 data-i18n="ab1_t">Как это сделано</h3>
+          <p data-i18n="ab1_d">Сборка делается автоматически в GitHub Actions из официального TikTok 47.4.3 и открытых патчей. Скрипты и конфигурация лежат в репозитории, их можно прочитать.</p>
+          <ul>
+            <li><a href="https://github.com/AVTOP72/TikTok-Fugy" target="_blank" rel="noopener" data-i18n="ab_repo">Репозиторий проекта</a></li>
+            <li><a href="https://github.com/AVTOP72" target="_blank" rel="noopener">AVTOP72</a></li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3 data-i18n="ab2_t">Благодарности</h3>
+          <p data-i18n="ab2_d">Проект стоит на чужой открытой работе:</p>
+          <ul>
+            <li><a href="https://github.com/icysymmetra/tiktok-patches-for-morphe" target="_blank" rel="noopener" data-i18n="ab_patches">патчи TikTok для Morphe (IcySymmetra)</a></li>
+            <li><a href="https://github.com/MentalBlank/Tiktok-Revanced" target="_blank" rel="noopener" data-i18n="ab_builder">сборочный репозиторий MentalBlank</a></li>
+            <li><a href="https://github.com/MorpheApp" target="_blank" rel="noopener" data-i18n="ab_morphe">инструмент Morphe</a></li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3 data-i18n="ab3_t">Важно знать</h3>
+          <p data-i18n="ab3_d">Tik Tok Fugy неофициальная модификация. Проект не связан с TikTok Pte. Ltd. и ByteDance, а названия и логотипы принадлежат их владельцам. Использование модифицированных клиентов может противоречить правилам сервиса, вы действуете на свой риск.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-inline:auto">
+        <h2 data-i18n="h_final">Готовы попробовать?</h2>
+        <p data-i18n="p_final">Скачайте сборку и заходите на сервер: там помогут с установкой.</p>
+      </div>
+      <div class="card dl-card reveal">
+        <a class="btn btn-primary btn-lg js-dl" href="https://github.com/AVTOP72/TikTok-Fugy/releases/latest" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span data-i18n="download_apk">Скачать APK</span>
+        </a>
+        <p class="dl-meta js-meta"></p>
+        <div class="dl-alt" style="margin-top:6px">
+          <a href="https://discord.gg/kqeT2VXfn" target="_blank" rel="noopener" data-i18n="join_discord">Присоединиться к Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><img src="favicon.png" width="34" height="34" alt=""><span>Tik Tok Fugy</span></a>
+        <p style="margin-top:14px" data-i18n="foot_about">Бесплатная неофициальная модификация TikTok для Android. Не связана с TikTok Pte. Ltd. и ByteDance.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_site">САЙТ</h4>
+        <ul>
+          <li><a href="#features" data-i18n="nav_features">Возможности</a></li>
+          <li><a href="#catalog" data-i18n="nav_catalog">Каталог</a></li>
+          <li><a href="#install" data-i18n="nav_install">Установка</a></li>
+          <li><a href="#kb" data-i18n="nav_kb">База знаний</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot_comm">СООБЩЕСТВО</h4>
+        <ul>
+          <li><a href="https://discord.gg/kqeT2VXfn" target="_blank" rel="noopener">Discord</a></li>
+          <li><a href="https://github.com/AVTOP72/TikTok-Fugy" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/AVTOP72/TikTok-Fugy/releases" target="_blank" rel="noopener" data-i18n="all_releases">Все релизы</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Tik Tok Fugy © 2026</span>
+      <span data-i18n="foot_legal">TikTok является товарным знаком своих владельцев.</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  // Кнопка берёт APK из последнего релиза на GitHub, поэтому после каждой новой сборки страницу менять не нужно.
-  var OWNER = "AVTOP72";
-  var REPO = "TikTok-Fugy";
+/* ====== Настройки проекта ====== */
+var CFG = {
+  owner: "AVTOP72",
+  repo: "TikTok-Fugy",
+  discord: "https://discord.gg/kqeT2VXfn",
+  // Данные проверенной сборки Build 1 (tiktok-fugy-v47.4.3-all.apk): используются, пока GitHub не вернёт свои
+  build1: {
+    sha256: "5f8d91d18f5770a1f7b4107fada714c8d4aaba9e3021b61f7db266e6e0a25ac7",
+    size: 504384130
+  }
+};
 
-  var button = document.getElementById("download");
-  var meta = document.getElementById("meta");
+/* ====== Перевод статичной разметки (русский текст лежит в самой разметке) ====== */
+var EN = {
+  skip: "Skip to content",
+  nav_features: "Features", nav_catalog: "Catalog", nav_install: "Install", nav_updates: "Updates", nav_kb: "Help", nav_about: "About",
+  nav_download: "Download",
+  logo_alt: "Tik Tok Fugy logo: the TikTok note on a checkered flag",
+  h1: "Join our Discord server",
+  lead: "Point your phone camera at the QR code.",
+  qr_alt: "QR code to join the Discord server",
+  invite: "Open the invite",
+  download_apk: "Download APK",
+  dl_note: "Uninstall the regular TikTok first and allow installs from unknown sources.",
+  all_releases: "All releases", how_install: "How to install", check_file: "Verify the file",
+  st_patches: "patches in the build", st_base: "TikTok version inside", st_android: "Android version", st_build: "latest build",
+  k_features: "01 / FEATURES", h_features: "What the original is missing",
+  p_features: "The eight headline features. You turn them on in the Metra settings inside the app.",
+  stage_cap: "A diagram of the Metra settings, not a screenshot. Item names in the app are in English.",
+  k_catalog: "02 / CATALOG", h_catalog: "Everything the build can do",
+  p_catalog: "Search the features. The label shows whether it is on from the start or switched by hand.",
+  ph_cat: "Search: downloads, region, comments…",
+  show_more: "Show more",
+  cat_note: "These are the main features. The build has 124 patches in total, and some of them are internal and work without a switch.",
+  k_install: "03 / INSTALL", h_install: "Four steps to install", p_install: "No root needed. The file installs like any other app.",
+  s1_t: "Download the APK", s1_d: "Tap “Download APK” at the top of the page. The file is big, so use Wi-Fi.",
+  s2_t: "Remove the regular TikTok", s2_d: "The mod has the same package but a different signature, so it will not install over the original. Your account lives on the server and stays.",
+  s3_t: "Install the file", s3_d: "Open the downloaded APK. If the phone asks, allow installs from this source.",
+  s4_t: "Open Metra", s4_d: "Settings and privacy → the Metra item at the top of the list. Pressing and holding “For You” above the feed opens it too.",
+  warn_install: "Do not update the mod through Google Play: it has a different signature, so a store update will not fit. New versions are published here, in the updates section.",
+  k_updates: "04 / UPDATES", h_updates: "Build history", p_updates: "The list is pulled from GitHub releases, so a new build shows up here by itself.",
+  k_verify: "05 / VERIFY", h_verify: "Make sure the file is genuine",
+  p_verify: "Compare the checksum of the downloaded file with the one shown here. Any hash-checking tool will show SHA-256.",
+  v_file: "File SHA-256", v_file_d: "For build Build 1, tiktok-fugy-v47.4.3-all.apk.",
+  v_cert: "Signing certificate SHA-256", v_cert_d: "The same for every build of the project: it is how Android knows a new version can be installed over an old one.",
+  copy: "Copy",
+  k_kb: "06 / HELP", h_kb: "Frequently asked questions",
+  p_kb: "Installing, signing in, region, privacy. If your answer is not here, ask on the Discord server.",
+  ph_kb: "For example: won’t install, sign-in, region…",
+  k_about: "07 / ABOUT", h_about: "Open build and thanks",
+  ab1_t: "How it is made", ab1_d: "The build is produced automatically in GitHub Actions from the official TikTok 47.4.3 and open patches. The scripts and configuration are in the repository, so you can read them.",
+  ab_repo: "Project repository",
+  ab2_t: "Thanks", ab2_d: "The project stands on other people’s open work:",
+  ab_patches: "TikTok patches for Morphe (IcySymmetra)", ab_builder: "MentalBlank’s build repository", ab_morphe: "the Morphe tool",
+  ab3_t: "Good to know", ab3_d: "Tik Tok Fugy is an unofficial modification. The project is not affiliated with TikTok Pte. Ltd. or ByteDance, and names and logos belong to their owners. Using modified clients may go against the service’s rules, so you act at your own risk.",
+  h_final: "Ready to try it?", p_final: "Download the build and join the server: people there will help you install.",
+  join_discord: "Join the Discord",
+  foot_about: "A free unofficial TikTok modification for Android. Not affiliated with TikTok Pte. Ltd. or ByteDance.",
+  foot_site: "SITE", foot_comm: "COMMUNITY", foot_legal: "TikTok is a trademark of its owners."
+};
 
-  fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/latest", {
-    headers: { "Accept": "application/vnd.github+json" }
-  })
-    .then(function (r) { if (!r.ok) throw new Error("no release"); return r.json(); })
-    .then(function (release) {
-      var apk = (release.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
-      if (!apk) throw new Error("no apk");
-      button.href = apk.browser_download_url;
-      button.setAttribute("download", apk.name);
-      var mb = Math.round(apk.size / 1048576);
-      meta.textContent = (release.name || release.tag_name) + ", " + mb + " МБ";
-    })
-    .catch(function () {
-      meta.textContent = "Откроется страница загрузки на GitHub";
+/* ====== Динамические подписи [ru, en] ====== */
+var UI = {
+  all: ["Все", "All"],
+  found: ["Найдено", "Found"],
+  nothing: ["Ничего не нашлось. Попробуйте другое слово.", "Nothing found. Try another word."],
+  copied: ["Скопировано", "Copied"],
+  latest: ["Последняя", "Latest"],
+  download: ["Скачать", "Download"],
+  details: ["Подробности на GitHub", "Details on GitHub"],
+  downloads: ["Скачиваний", "Downloads"],
+  where: ["Где включить", "Where to turn it on"],
+  mb: ["МБ", "MB"],
+  open_page: ["Откроется страница загрузки на GitHub", "The GitHub download page will open"],
+  auto_build: ["Автоматическая сборка из открытых патчей.", "An automatic build from open patches."],
+  b_a: ["Работает сразу", "Always on"],
+  b_d: ["Включено по умолчанию", "On by default"],
+  b_s: ["Включается в Metra", "Switch in Metra"],
+  phone_title: ["Metra", "Metra"],
+  phone_sub: ["Настройки мода", "Mod settings"],
+  phone_foot: ["схема, не скриншот", "diagram, not a screenshot"],
+  tabs: ["Возможности", "Features"]
+};
+
+/* ====== Восемь главных возможностей. Пары [ru, en] ====== */
+var FEATURES = [
+  {
+    id: "downloads",
+    n: ["Скачивание без водяного знака", "Downloads without a watermark"],
+    d: ["Сохраняйте видео и фото без водяного знака TikTok, даже если автор отключил загрузку. Папки и названия файлов выбираете вы.",
+        "Save videos and photos without the TikTok watermark, even when the creator turned downloads off. You pick the folders and file names."],
+    b: [["Выбор качества видео", "Фото в полном размере и звук отдельно", "Сохранение историй, обложек и аватарок", "Папки и имена файлов настраиваются"],
+        ["Pick the video quality", "Full-size photos and sound on its own", "Save stories, covers and profile pictures", "Folders and file names are yours to set"]],
+    w: ["Metra → Downloads", "Metra → Downloads"],
+    rows: [
+      { l: ["Без водяного знака", "No watermark"], t: "tg", v: 1, hot: 1 },
+      { l: ["Выбор качества", "Pick the quality"], t: "tg", v: 1 },
+      { l: ["Звук отдельно", "Sound on its own"], t: "tg", v: 0 },
+      { l: ["Папка загрузок", "Download folder"], t: "pill", v: "/Fugy" }
+    ]
+  },
+  {
+    id: "region",
+    n: ["Смена региона", "Region switch"],
+    d: ["Задайте страну и оператора SIM и привяжите к ним регион и часовой пояс TikTok. Всё настраивается в Metra, отдельные приложения не нужны. TikTok учитывает ещё интернет-соединение и аккаунт, поэтому лента может измениться не полностью.",
+        "Set the SIM country and carrier and tie TikTok’s region and time zone to them. It is all done in Metra, no extra apps. TikTok also looks at your connection and account, so the feed may not change completely."],
+    b: [["Страна и оператор SIM на выбор", "Регион и часовой пояс подстраиваются под страну", "Страна автора рядом с именем (по желанию)"],
+        ["Pick the SIM country and carrier", "Region and time zone follow the country", "The creator’s country next to the name (optional)"]],
+    w: ["Metra → Region spoof", "Metra → Region spoof"],
+    rows: [
+      { l: ["Страна SIM", "SIM country"], t: "pill", v: "DE" },
+      { l: ["Region spoof", "Region spoof"], t: "tg", v: 1, hot: 1 },
+      { l: ["Страна автора", "Author region"], t: "tg", v: 1 },
+      { l: ["Часовой пояс", "Time zone"], t: "pill", v: "auto" }
+    ]
+  },
+  {
+    id: "ghost",
+    n: ["Режим призрака", "Ghost mode"],
+    d: ["TikTok не сообщает людям, что вы смотрели их историю или профиль, и что вы печатаете сообщение. Уже записанное остаётся. Статус «в сети» скрывается отдельным переключателем.",
+        "TikTok stops telling people that you viewed their story or profile, or that you are typing. What was already recorded stays. Your online status is hidden by a separate switch."],
+    b: [["Просмотры историй и профилей", "Индикатор набора текста", "Статус «в сети» отдельным переключателем"],
+        ["Story and profile views", "The typing indicator", "Online status with its own switch"]],
+    w: ["Metra → App behavior", "Metra → App behavior"],
+    rows: [
+      { l: ["Ghost mode", "Ghost mode"], t: "tg", v: 1, hot: 1 },
+      { l: ["Скрыть статус «в сети»", "Hide online status"], t: "tg", v: 1 },
+      { l: ["Не записывать историю", "No watch history"], t: "tg", v: 0 }
+    ]
+  },
+  {
+    id: "feed",
+    n: ["Чистая лента", "A clean feed"],
+    d: ["Реклама в ленте скрыта сразу. Дополнительно можно убрать эфиры, посты из магазина, видео с ИИ и ролики по словам, авторам и звукам, которые вы укажете.",
+        "Ads in the feed are hidden right away. You can also remove LIVEs, Shop posts, AI videos and clips by the words, creators and sounds you pick."],
+    b: [["Реклама скрыта по умолчанию", "Эфиры, Shop и ИИ-видео", "Фильтр по словам, авторам и звукам", "Просмотренные видео больше не повторяются", "Лишние кнопки и подписи поверх видео убираются"],
+        ["Ads hidden by default", "LIVEs, Shop and AI videos", "Filter by words, creators and sounds", "Videos you have seen do not repeat", "Extra buttons and captions over the video can go"]],
+    w: ["Metra → Interface, Feed controls", "Metra → Interface, Feed controls"],
+    rows: [
+      { l: ["Скрыть рекламу", "Hide ads"], t: "tg", v: 1, hot: 1 },
+      { l: ["Скрыть LIVE", "Hide LIVEs"], t: "tg", v: 1 },
+      { l: ["Скрыть просмотренные", "Hide seen videos"], t: "tg", v: 1 },
+      { l: ["Фильтр слов", "Word filter"], t: "pill", v: "3" }
+    ]
+  },
+  {
+    id: "look",
+    n: ["Синий цвет и чёрная тема", "Blue accent and a black theme"],
+    d: ["Основной цвет интерфейса синий вместо красного, а тёмная тема чисто чёрная: на OLED-экранах чёрные пиксели просто выключены. Это вшито при сборке и работает без переключателя.",
+        "The main interface color is blue instead of red, and the dark theme is pure black: on OLED screens black pixels are simply off. It is built in and works without a switch."],
+    b: [["Акцентный цвет вместо красного", "Чёрный фон в тёмной теме, светлая не меняется", "Название Tik Tok Fugy и своя иконка на экране телефона"],
+        ["An accent color instead of red", "A black background in dark mode, light mode is unchanged", "The name Tik Tok Fugy and a custom icon on your home screen"]],
+    w: ["Встроено в сборку. Внутри приложения название по-прежнему TikTok", "Built in. Inside the app the name still says TikTok"],
+    rows: [
+      { l: ["Акцентный цвет", "Accent color"], t: "sw", v: 0, hot: 1 },
+      { l: ["AMOLED-тема", "AMOLED theme"], t: "tg", v: 1 },
+      { l: ["Название и иконка", "Name and icon"], t: "pill", v: "Fugy" }
+    ]
+  },
+  {
+    id: "player",
+    n: ["Плеер без ограничений", "A player without limits"],
+    d: ["Скорость до 3×, полоса перемотки с превью кадра, картинка в картинке и фоновое воспроизведение. Выбирайте качество вручную и экономьте мобильный трафик.",
+        "Speeds up to 3×, a progress bar with a frame preview, picture-in-picture and background playback. Choose the quality by hand and save mobile data."],
+    b: [["Скорость запоминается, есть варианты до 3×", "Полоса перемотки с превью кадра", "Картинка в картинке и звук в фоне", "Качество: высшее, низшее или 720p, отдельно для мобильной сети", "Обычный SDR вместо вспышек HDR"],
+        ["The speed is remembered, with options up to 3×", "A progress bar with a frame preview", "Picture-in-picture and background sound", "Quality: highest, lowest or 720p, separately for mobile data", "Plain SDR instead of HDR flashes"]],
+    w: ["Metra → App behavior", "Metra → App behavior"],
+    rows: [
+      { l: ["Скорость до 3×", "Speed up to 3×"], t: "tg", v: 1, hot: 1 },
+      { l: ["Картинка в картинке", "Picture-in-picture"], t: "tg", v: 1 },
+      { l: ["Фоновое воспроизведение", "Background playback"], t: "tg", v: 1 },
+      { l: ["Качество", "Quality"], t: "pill", v: "720p" }
+    ]
+  },
+  {
+    id: "privacy",
+    n: ["Приватность", "Privacy"],
+    d: ["Закройте приложение отпечатком или PIN, выключите телеметрию и не отдавайте TikTok контакты, список приложений и местоположение. Ссылки, которыми вы делитесь, очищаются от отслеживающих кодов сразу.",
+        "Lock the app with a fingerprint or PIN, turn telemetry off and keep your contacts, app list and location from TikTok. The links you share are cleaned of tracking codes right away."],
+    b: [["Блокировка приложения отпечатком, лицом или PIN", "Телеметрия отключается", "Контакты, список приложений и геолокация закрыты", "История просмотров и поиска не записывается", "Значок, когда используется камера или микрофон"],
+        ["App lock with a fingerprint, face or PIN", "Telemetry can be turned off", "Contacts, the app list and location are blocked", "Watch and search history are not recorded", "A mark whenever the camera or microphone is in use"]],
+    w: ["Metra → App behavior", "Metra → App behavior"],
+    rows: [
+      { l: ["App lock", "App lock"], t: "tg", v: 1, hot: 1 },
+      { l: ["Без телеметрии", "No telemetry"], t: "tg", v: 1 },
+      { l: ["Блок контактов", "Block contacts"], t: "tg", v: 1 },
+      { l: ["Чистые ссылки", "Clean links"], t: "tg", v: 1 }
+    ]
+  },
+  {
+    id: "comments",
+    n: ["Комментарии", "Comments"],
+    d: ["Прячьте комментарии по словам и авторам, ищите по ним, включайте автоперевод и полную сортировку. Копирование даёт один текст без имени, а ссылки в комментариях становятся кликабельными.",
+        "Hide comments by words and authors, search them, turn on auto-translate and full sorting. Copying gives the text alone without the username, and links in comments become tappable."],
+    b: [["Фильтр по словам и авторам, поиск по комментариям", "Автоперевод при загрузке", "Сортировка: популярные, новые, с медиа, от автора", "Более длинные комментарии и описания", "Копирование без ника"],
+        ["A filter by words and authors, plus a search box", "Auto-translate as comments load", "Sorting: top, newest, media, from the creator", "Longer comments and bios", "Copying without the username"]],
+    w: ["Metra → Comments and translation", "Metra → Comments and translation"],
+    rows: [
+      { l: ["Фильтр комментариев", "Comment filter"], t: "tg", v: 1, hot: 1 },
+      { l: ["Автоперевод", "Auto-translate"], t: "tg", v: 1 },
+      { l: ["Полная сортировка", "Full sorting"], t: "tg", v: 1 },
+      { l: ["Ссылки кликабельны", "Tappable links"], t: "tg", v: 1 }
+    ]
+  }
+];
+
+/* ====== Каталог. m: a = работает сразу, d = включено по умолчанию, s = переключатель в Metra ====== */
+var CATS = [
+  ["dl", "Загрузки", "Downloads"],
+  ["feed", "Лента", "Feed"],
+  ["player", "Плеер", "Player"],
+  ["privacy", "Приватность", "Privacy"],
+  ["comments", "Комментарии", "Comments"],
+  ["account", "Вход и регион", "Sign-in & region"],
+  ["look", "Оформление", "Look & feel"],
+  ["chats", "Чаты и уведомления", "Chats & alerts"],
+  ["tech", "Система", "System"]
+];
+
+var CATALOG = [
+  // Загрузки
+  ["dl", ["Загрузка без водяного знака", "Downloads without a watermark"], ["Видео и фото без водяного знака, папки и имена файлов на ваш выбор.", "Videos and photos without the watermark, with folders and file names of your choice."], "d"],
+  ["dl", ["Расширенное скачивание", "Advanced downloads"], ["Выбор качества, фото целиком, звук отдельно, обложки и истории из меню «Поделиться».", "Pick the quality, save full-size photos, sound only, covers and stories from the share sheet."], ""],
+  ["dl", ["Субтитры", "Subtitle tools"], ["Крупные подписи, фон под ними и сохранение файла субтитров вместе с видео.", "Bigger captions, a background behind them and subtitle files saved with downloads."], "s"],
+  ["dl", ["Свой лимит офлайн-видео", "Offline videos limit"], ["Сколько видео TikTok хранит для просмотра без интернета: от 1 до 10 000.", "How many videos TikTok keeps for offline viewing: from 1 to 10,000."], "s"],
+  // Лента
+  ["feed", ["Фильтр ленты", "Feed filter"], ["Скрывает рекламу сразу, а также эфиры, посты Shop, ИИ-видео и ролики по словам, авторам и звукам.", "Hides ads right away, plus LIVEs, Shop posts, AI videos and clips by words, creators and sounds."], "d"],
+  ["feed", ["Скрыть просмотренные", "Hide already seen videos"], ["Запоминает просмотренные ролики и не показывает их повторно. Список хранится на телефоне.", "Remembers the videos you watched and hides them when they come back. The list stays on your phone."], "s"],
+  ["feed", ["Точные числа", "Exact counts"], ["Лайки и комментарии полным числом: 1 234 567 вместо 1,2 млн.", "Likes and comments as full numbers: 1,234,567 instead of 1.2M."], "s"],
+  ["feed", ["Вовлечённость", "Engagement rate"], ["Доля лайков, комментариев, репостов и сохранений от числа просмотров.", "Likes, comments, shares and saves compared with the number of views."], "s"],
+  ["feed", ["Дата публикации", "Always show publish date"], ["Дата выхода видео рядом с именем автора, по желанию с точным временем.", "The date a video was posted next to the creator’s name, with the exact time if you like."], "d"],
+  ["feed", ["Страна автора", "Show author region"], ["Страна, из которой опубликовано видео, рядом с именем автора.", "The country a video was posted from, next to the creator’s name."], "s"],
+  ["feed", ["Чистый экран", "Hide video overlays"], ["Уберите подпись, строку с музыкой, кнопки справа и другие элементы поверх видео.", "Hide the caption, the music line, the buttons on the right and other clutter over the video."], "s"],
+  ["feed", ["Кнопки ленты", "Feed buttons"], ["Скрывайте кнопки «Сохранить», «Подписаться», LIVE и поиска в ленте.", "Hide the Save, Follow, LIVE and search buttons in the feed."], "s"],
+  ["feed", ["Автопереход", "Automatic video advance"], ["Сам переходит к следующему видео, когда текущее закончилось.", "Moves on to the next video by itself when one ends."], "s"],
+  ["feed", ["Без зацикливания", "Stop video looping"], ["Видео останавливается в конце, а не играет заново.", "A video stops at its end instead of playing again."], "s"],
+  ["feed", ["Размер текста", "Feed text sizes"], ["Крупнее или мельче описание, имя автора и дата в ленте.", "Bigger or smaller descriptions, creator names and dates in the feed."], "s"],
+  ["feed", ["Жесты", "Gesture controls"], ["Двойное касание, долгое нажатие и свайп влево выполняют выбранное вами действие вместо лайка.", "A double tap, a long press and a left swipe do the action you choose instead of liking."], "s"],
+  ["feed", ["Кнопка «Не интересно»", "Not interested button"], ["Один тап, чтобы TikTok показывал меньше похожего.", "One tap to tell TikTok to show you fewer videos like this."], "s"],
+  ["feed", ["Подтверждение действий", "Confirm feed interactions"], ["Второе касание перед подпиской, лайком или репостом, чтобы не нажать случайно.", "A second tap before a follow, like or repost goes through, so a stray tap doesn’t count."], "s"],
+  // Плеер
+  ["player", ["Скорость воспроизведения", "Playback speed"], ["Запоминает скорость, добавляет варианты до 3× и скорость при удержании.", "Remembers your speed, adds options up to 3× and a speed for press and hold."], "d"],
+  ["player", ["Полоса перемотки", "Progress bar"], ["Показывает полосу там, где её скрыл TikTok, и кадр-превью при перемотке.", "Shows the bar where TikTok hides it, with a thumbnail while you drag."], "d"],
+  ["player", ["Качество", "Playback quality"], ["Самое высокое, самое низкое или 720p, отдельное качество для мобильного интернета.", "Highest, lowest or 720p, with a lower quality for mobile data."], "s"],
+  ["player", ["Картинка в картинке", "Picture-in-picture"], ["Видео в маленьком окне, когда вы выходите из TikTok.", "The video plays in a small window when you leave TikTok."], "s"],
+  ["player", ["Фоновое воспроизведение", "Keep playing in the background"], ["Видео продолжает играть при выходе из приложения или выключении экрана.", "The video keeps playing when you leave the app or turn the screen off."], "s"],
+  ["player", ["SDR вместо HDR", "Play SDR instead of HDR"], ["Обычная версия HDR-роликов, чтобы экран не вспыхивал на полную яркость.", "The normal version of HDR videos, so your screen doesn’t jump to full brightness."], "s"],
+  ["player", ["Формат H.264", "Prefer H.264 playback"], ["Старый формат, который проще декодировать: помогает слабым телефонам и снижает нагрев.", "An older format that is easier to decode: it helps older phones and runs cooler."], "s"],
+  ["player", ["Частота экрана", "Keep the screen’s refresh rate"], ["TikTok не снижает частоту экрана, прокрутка остаётся плавной на 90 и 120 Гц.", "TikTok doesn’t slow your screen down, so scrolling stays smooth at 90 and 120 Hz."], "s"],
+  ["player", ["Видео по размеру экрана", "Fit the video to the screen"], ["Показывает видео целиком на складных и квадратных экранах.", "Shows the whole video on folding phones and squarer screens."], "s"],
+  // Приватность
+  ["privacy", ["Режим призрака", "Ghost mode"], ["Не сообщает, что вы смотрели историю или профиль и что вы печатаете.", "Stops telling people you viewed their story or profile, or that you are typing."], "s"],
+  ["privacy", ["Блокировка приложения", "App lock"], ["Отпечаток, лицо или PIN перед запуском TikTok и при возврате через заданное время.", "A fingerprint, face or PIN before TikTok opens and when you come back after a time you pick."], "s"],
+  ["privacy", ["Без телеметрии", "Disable telemetry"], ["Останавливает отправку статистики использования и отчётов о сбоях.", "Stops TikTok sending usage statistics and crash reports."], "s"],
+  ["privacy", ["Не вести историю просмотров", "Stop recording watch history"], ["Просмотренные видео не попадают в историю. Побочный эффект: рекомендации учатся хуже.", "Watched videos stay out of your history. The catch: For You learns less about you."], "s"],
+  ["privacy", ["История поиска", "Stop saving search history"], ["Новые запросы не сохраняются на телефоне.", "New searches are not saved on your phone."], "s"],
+  ["privacy", ["Контакты", "Block contact list access"], ["TikTok получает пустой список контактов.", "TikTok gets an empty contact list."], "s"],
+  ["privacy", ["Список приложений", "Block installed app scanning"], ["Пустой список вместо настоящего списка установленных приложений.", "An empty list instead of the apps installed on your phone."], "s"],
+  ["privacy", ["Геолокация", "Location access governor"], ["TikTok не получает ваше местоположение.", "TikTok gets no location."], "s"],
+  ["privacy", ["Защита устройства", "Device privacy guard"], ["Не даёт читать буфер обмена и подставляет пустой рекламный ID. Может скрывать VPN и root.", "Stops TikTok reading what you copied and gives it a blank advertising ID. Can also hide a VPN and root."], "s"],
+  ["privacy", ["Индикатор камеры и микрофона", "Camera and microphone indicator"], ["Значок в углу, пока TikTok использует камеру или микрофон.", "A small mark in the corner while TikTok uses the camera or microphone."], "s"],
+  ["privacy", ["Чистые ссылки", "Sanitize sharing links"], ["Убирает отслеживающие коды из ссылок, которыми вы делитесь.", "Removes tracking codes from the links you share."], "d"],
+  ["privacy", ["Скриншоты и запись экрана", "Allow screenshots"], ["Скриншоты, запись экрана и Circle to Search работают и там, где TikTok показывает чёрный экран.", "Screenshots, screen recordings and Circle to Search work where TikTok would show black."], "s"],
+  ["privacy", ["Без обнаружения скриншотов", "Disable screen capture detection"], ["TikTok не замечает, что вы делаете скриншот или записываете экран.", "TikTok doesn’t notice when you take a screenshot or record the screen."], "a"],
+  ["privacy", ["Прокси", "Network proxy"], ["Лента, поиск и комментарии идут через ваш прокси-сервер. Видео и эфиры грузятся напрямую.", "The feed, search and comments go through a proxy you set up. Videos and LIVEs load directly."], "s"],
+  // Комментарии
+  ["comments", ["Инструменты комментариев", "Comment tools"], ["Скрытие комментариев по словам и авторам, поиск по комментариям, кликабельные ссылки.", "Hide comments by words and accounts, search comments and make links tappable."], "s"],
+  ["comments", ["Автоперевод", "Translate comments"], ["Комментарии переводятся при загрузке штатным переводчиком TikTok.", "Comments are translated as they load, using TikTok’s own translator."], "s"],
+  ["comments", ["Сортировка", "Comment sort controls"], ["Полное меню сортировки на каждом видео: популярные, новые, с медиа, от автора.", "The full sort menu on every video: hot, newest, media and creator."], "s"],
+  ["comments", ["Длинные тексты", "Lift text length limits"], ["Более длинные комментарии, подписи к репостам и описания профиля. TikTok всё же может отклонить слишком длинный.", "Longer comments, repost notes and bios. TikTok can still refuse one that is too long."], "s"],
+  ["comments", ["Ник и страна автора", "Commenter handle and region"], ["Вместо имени показывает @ник и страну аккаунта.", "Shows the @username instead of the display name, plus the account’s country."], "s"],
+  ["comments", ["Копирование без ника", "Copy comments without username"], ["При копировании комментария берётся только его текст.", "Copying a comment gives just its text."], "d"],
+  ["comments", ["Исправление отправки", "Comment send fix"], ["Чинит комментарии, которые TikTok иногда молча теряет.", "Fixes comments that TikTok sometimes drops without any message."], "a"],
+  ["comments", ["Без рекламных анимаций", "Hide comment popup ads"], ["Убирает брендовую анимацию, всплывающую над комментариями.", "Stops the brand animation that pops up over the comments."], "s"],
+  // Вход и регион
+  ["account", ["Вход без принуждения", "Disable login requirement"], ["TikTok не заставляет входить в аккаунт, чтобы смотреть дальше.", "TikTok no longer forces you to sign in before you can keep browsing."], "a"],
+  ["account", ["Вход через Google", "Fix Google login"], ["«Войти через Google» работает в пропатченном приложении.", "Sign in with Google works in the patched app."], "a"],
+  ["account", ["Подмена SIM", "SIM spoof"], ["TikTok видит выбранную страну и оператора SIM.", "TikTok sees the SIM country and carrier you choose."], "s"],
+  ["account", ["Смена региона", "Region spoof"], ["Регион и часовой пояс TikTok совпадают с выбранной страной.", "TikTok’s region and time zone match the country you set."], "s"],
+  ["account", ["Вход без пасскея", "Skip passkey sign-in"], ["Позволяет войти паролем или кодом, когда TikTok просит пасскей.", "Lets you sign in with a password or a code when TikTok asks for a passkey."], ""],
+  // Оформление
+  ["look", ["Акцентный цвет", "Accent color"], ["Красный цвет основных кнопок заменён синим.", "The red of the main buttons is swapped for blue."], "a"],
+  ["look", ["Чёрная AMOLED-тема", "AMOLED dark theme"], ["Чисто чёрные фоны в тёмной теме. Светлая тема не меняется.", "Pure black backgrounds in dark mode. Light mode doesn’t change."], "a"],
+  ["look", ["Название и иконка", "App name and icon"], ["Tik Tok Fugy и своя иконка на экране телефона.", "Tik Tok Fugy and a custom icon on your home screen."], "a"],
+  ["look", ["Пропуск первого запуска", "Skip first-launch setup"], ["Пропускает экраны выбора интересов и обучения при первой установке.", "Skips the interest picker and the swipe tutorial on a fresh install."], "a"],
+  ["look", ["Системный шрифт", "Use system font"], ["Шрифт телефона или ваш файл .ttf или .otf вместо шрифта TikTok.", "Your phone’s font or a .ttf or .otf file instead of TikTok’s."], "s"],
+  ["look", ["Без анимаций экранов", "Turn off screen transitions"], ["Экраны открываются и закрываются без скольжения.", "Screens open and close without the sliding animation."], "s"],
+  ["look", ["Без вибрации", "Turn off haptics"], ["Отключает короткие вибрации при касаниях и удержании.", "Stops the little vibrations when you tap or hold things."], "s"],
+  ["look", ["Без всплывающих окон", "Block popups"], ["Отключает всплывающие предложения. Экраны входа, возраста и проверок не блокируются.", "Stops popups like friend suggestions and offers. Sign-in, age and verification screens are never blocked."], "s"],
+  ["look", ["Без рекламной заставки", "Skip the splash ad"], ["Убирает полноэкранную рекламу при запуске.", "Stops the full-screen ad TikTok can show on start."], "s"],
+  ["look", ["Акции и значки", "Hide floating promotions"], ["Прячет плавающие значки акций, монеты и таймеры в ленте.", "Hides floating promotion badges, coins and timers in the feed."], "s"],
+  // Чаты и уведомления
+  ["chats", ["Автопродление серии", "Keep a streak going"], ["Ежедневное сообщение выбранным людям в нужное время, чтобы серия не прерывалась.", "A daily message to the people you pick, at a time you set, so your streaks keep going."], "s"],
+  ["chats", ["Скрыть пункты входящих", "Hide inbox items"], ["Прячет запросы, TikTok Shop, ряд историй, кнопки звонков и подсказки ответов.", "Hides message requests, TikTok Shop, the stories row, call buttons and suggested replies."], "s"],
+  ["chats", ["Управление уведомлениями", "Notification controls"], ["Отключает уведомления о подписчиках и напоминания о серии.", "Turns off new follower notifications and streak reminders."], "s"],
+  ["chats", ["Предложенные аккаунты", "Hide suggested accounts"], ["Прячет «Вы можете знать» во входящих, в профилях и в ленте.", "Hides People you may like in the Inbox, on profiles and in the feed."], "d"],
+  ["chats", ["Предложенные видео", "Block suggested video notifications"], ["Блокирует уведомления «Видео, которые вам могут понравиться». Сообщения и лайки приходят как обычно.", "Stops the “Videos you might like” notifications. Messages, comments and likes still come through."], "d"],
+  // Система
+  ["tech", ["Диагностика", "Diagnostic tools"], ["Журналы и отчёты, которыми можно поделиться, когда что-то пошло не так.", "Logs and reports you can save or share when something goes wrong."], "s"],
+  ["tech", ["Лаборатория функций", "Feature Gate Lab"], ["Страница со скрытыми флагами TikTok, которыми тот проверяет новые функции.", "A page with the hidden settings TikTok uses to test features."], "s"],
+  ["tech", ["Меньше фонового трафика", "Limit background traffic"], ["TikTok не подгружает видео заранее: меньше трафика, но видео стартует чуть дольше.", "TikTok doesn’t preload videos: less data, but videos may start a moment later."], "s"],
+  ["tech", ["Без проверки обновлений", "Skip update checks"], ["Отключает фоновые проверки обновлений TikTok.", "Stops two background tasks TikTok uses to check for updates."], "s"]
+];
+
+/* ====== База знаний. [тема, вопрос[ru,en], ответ[ru,en] (HTML)] ====== */
+var KB_TOPICS = [
+  ["install", "Установка", "Install"],
+  ["login", "Вход", "Sign-in"],
+  ["settings", "Настройки", "Settings"],
+  ["privacy", "Безопасность", "Safety"],
+  ["problems", "Проблемы", "Problems"]
+];
+
+var KB = [
+  ["install",
+    ["Как установить Tik Tok Fugy?", "How do I install Tik Tok Fugy?"],
+    ["<ol><li>Нажмите «Скачать APK» и дождитесь конца загрузки.</li><li>Удалите обычный TikTok: у мода тот же пакет, но другая подпись.</li><li>Откройте скачанный файл и разрешите установку из этого источника.</li><li>Запустите приложение и войдите в аккаунт.</li></ol><p>Нужен Android 7.0 или новее. Root не требуется.</p>",
+     "<ol><li>Tap “Download APK” and wait for the download to finish.</li><li>Remove the regular TikTok: the mod has the same package but a different signature.</li><li>Open the downloaded file and allow installs from this source.</li><li>Launch the app and sign in.</li></ol><p>You need Android 7.0 or newer. No root is required.</p>"]],
+  ["install",
+    ["Пишет «Конфликт пакетов» или приложение не устанавливается", "It says “package conflict” or the app won’t install"],
+    ["<p>Чаще всего на телефоне остался обычный TikTok. Он имеет тот же пакет <code>com.zhiliaoapp.musically</code>, но подписан другим ключом, и Android не позволяет поставить мод поверх.</p><p><b>Что делать:</b> удалите обычный TikTok и повторите установку. Если стоит старая сборка Fugy, новую можно ставить поверх: подпись у них одна.</p><p>Если ошибка осталась, проверьте версию Android (нужна 7.0+) и свободное место: файл весит около 481 МБ.</p>",
+     "<p>Most often the regular TikTok is still on the phone. It has the same package <code>com.zhiliaoapp.musically</code> but a different signing key, so Android won’t install the mod over it.</p><p><b>What to do:</b> remove the regular TikTok and install again. If an older Fugy build is installed, you can put the new one over it: they share a signature.</p><p>If the error stays, check your Android version (7.0+ is needed) and free space: the file is about 481 MB.</p>"]],
+  ["install",
+    ["Нужен ли root?", "Do I need root?"],
+    ["<p>Нет. Это обычный APK-файл, он ставится как любое приложение.</p>", "<p>No. It is an ordinary APK file and installs like any other app.</p>"]],
+  ["install",
+    ["Почему файл такой большой?", "Why is the file so big?"],
+    ["<p>Это полная версия TikTok в одном файле, с библиотеками сразу для arm64 и armv7, чтобы он подошёл любому современному телефону. Около 481 МБ.</p>",
+     "<p>It is the full TikTok in a single file, with libraries for both arm64 and armv7 so it fits any modern phone. Around 481 MB.</p>"]],
+  ["install",
+    ["Можно ли держать мод рядом с обычным TikTok?", "Can I keep the mod next to the regular TikTok?"],
+    ["<p>В этой сборке нет: у них одинаковый пакет. В наборе патчей есть «Run beside the store app», но он не включён.</p>",
+     "<p>Not in this build: they share a package. The patch set has “Run beside the store app”, but it is not turned on.</p>"]],
+  ["install",
+    ["Как обновиться на новую версию?", "How do I update to a new version?"],
+    ["<p>Скачайте новую сборку с этой страницы и установите поверх старой: подпись та же, поэтому данные обычно сохраняются. Через Google Play мод обновлять не нужно, магазин его не примет.</p>",
+     "<p>Download the new build from this page and install it over the old one: the signature is the same, so your data normally stays. Do not update the mod through Google Play, the store won’t accept it.</p>"]],
+  ["settings",
+    ["Где настройки мода?", "Where are the mod settings?"],
+    ["<p>Они называются <b>Metra</b>. Откройте <b>Настройки и конфиденциальность</b> в профиле: пункт Metra находится вверху списка. Туда же ведёт долгое нажатие на «Для вас» над лентой.</p><p>Все переключатели разложены по разделам: Interface, App behavior, Downloads, Comments and translation, Region spoof, Diagnostics.</p>",
+     "<p>They are called <b>Metra</b>. Open <b>Settings and privacy</b> from your profile: Metra sits at the top of the list. Pressing and holding “For You” above the feed opens it too.</p><p>All switches are grouped into sections: Interface, App behavior, Downloads, Comments and translation, Region spoof and Diagnostics.</p>"]],
+  ["settings",
+    ["Как сменить страну или регион?", "How do I change the country or region?"],
+    ["<ol><li>Откройте Metra → <code>Region spoof</code>.</li><li>Выберите страну и оператора SIM.</li><li>Включите <code>Region spoof</code> и перезапустите TikTok.</li></ol><p>Патч подгоняет под страну регион и часовой пояс, но TikTok смотрит ещё и на интернет-соединение и аккаунт, поэтому лента может измениться не целиком.</p>",
+     "<ol><li>Open Metra → <code>Region spoof</code>.</li><li>Pick the country and the SIM carrier.</li><li>Turn on <code>Region spoof</code> and restart TikTok.</li></ol><p>The patch makes the region and time zone match the country, but TikTok also goes by your connection and account, so the feed may not change completely.</p>"]],
+  ["settings",
+    ["Как скачать видео без водяного знака?", "How do I save a video without the watermark?"],
+    ["<p>Сохраняйте как обычно, через «Поделиться»: водяной знак убирается сам. Папки, имена файлов и расширенные способы (качество, звук отдельно, фото, обложки, истории) настраиваются в Metra → <code>Downloads</code>.</p><p>Помните об авторских правах: не выдавайте чужие ролики за свои.</p>",
+     "<p>Save as usual from the share sheet: the watermark is removed on its own. Folders, file names and extra ways to save (quality, sound only, photos, covers, stories) are set in Metra → <code>Downloads</code>.</p><p>Mind copyright: don’t pass other people’s clips off as your own.</p>"]],
+  ["settings",
+    ["Как включить режим призрака, картинку в картинке, фоновое воспроизведение?", "How do I turn on ghost mode, picture-in-picture and background playback?"],
+    ["<p>Откройте Metra → <code>App behavior</code> и включите нужные переключатели: Ghost mode, Picture-in-picture, Keep playing in the background. Часть функций применяется после перезапуска TikTok.</p>",
+     "<p>Open Metra → <code>App behavior</code> and turn on the switches you want: Ghost mode, Picture-in-picture, Keep playing in the background. Some features apply after TikTok restarts.</p>"]],
+  ["settings",
+    ["Почему синий цвет и чёрный фон нельзя выключить?", "Why can’t I turn off the blue accent and the black background?"],
+    ["<p>Они вшиваются в приложение при сборке и поэтому работают без переключателя. Вернуть красный цвет можно только другой сборкой без этих патчей. Название и иконка устроены так же. Внутри приложения название по-прежнему «TikTok»: подпись Tik Tok Fugy видна только под иконкой.</p>",
+     "<p>They are built into the app while it is patched, so there is no switch. Only a build without these patches brings the red back. The name and icon work the same way. Inside the app the name still reads “TikTok”: Tik Tok Fugy shows only under the icon.</p>"]],
+  ["login",
+    ["Не получается войти в аккаунт", "I can’t sign in"],
+    ["<ul><li>Выберите <b>«Войти через Google»</b>: в сборке есть патч, который чинит этот способ.</li><li>Если TikTok просит пасскей, выберите вход паролем или кодом: менеджеры паролей не отдают пасскей пропатченному приложению.</li><li>Сообщение «слишком много попыток» значит, что нужно подождать.</li></ul><p>Гарантировать вход нельзя: TikTok сам решает, как реагировать на изменённое приложение. Если не выходит, опишите ошибку на Discord сервере.</p>",
+     "<ul><li>Choose <b>“Sign in with Google”</b>: the build has a patch that fixes this method.</li><li>If TikTok asks for a passkey, pick a password or a code instead: password managers won’t hand a passkey to a patched app.</li><li>A “too many attempts” message means you have to wait.</li></ul><p>A sign-in can’t be guaranteed: TikTok decides how to treat a modified app. If it still fails, describe the error on the Discord server.</p>"]],
+  ["login",
+    ["Можно ли смотреть без аккаунта?", "Can I watch without an account?"],
+    ["<p>Да. Принудительное требование входа отключено, ленту можно листать без аккаунта.</p>", "<p>Yes. The forced sign-in is turned off, so you can keep browsing without an account.</p>"]],
+  ["privacy",
+    ["Безопасно ли это?", "Is it safe?"],
+    ["<p>Сборка делается автоматически в GitHub Actions из открытых патчей, скрипты можно прочитать в репозитории. Чтобы убедиться, что файл не подменили, сравните SHA-256 и отпечаток подписи в разделе проверки.</p><p>Скачивайте только с этой страницы или из релизов репозитория. Это неофициальная модификация: использование таких клиентов может противоречить правилам TikTok, вы действуете на свой риск.</p>",
+     "<p>The build is made automatically in GitHub Actions from open patches, and you can read the scripts in the repository. To make sure the file was not swapped, compare the SHA-256 and the signing fingerprint in the verify section.</p><p>Download only from this page or from the repository’s releases. This is an unofficial modification: using such clients may go against TikTok’s rules, so you act at your own risk.</p>"]],
+  ["privacy",
+    ["Собирает ли сайт данные?", "Does the site collect data?"],
+    ["<p>Нет. На сайте нет аналитики, рекламы и cookies. Браузер запоминает только язык и тему, а ссылку и размер файла сайт запрашивает у GitHub.</p>",
+     "<p>No. The site has no analytics, ads or cookies. The browser remembers only your language and theme, and the site asks GitHub for the file link and size.</p>"]],
+  ["problems",
+    ["Приложение вылетает или функция работает не так", "The app crashes or a feature misbehaves"],
+    ["<ol><li>Выключите последний включённый переключатель в Metra и перезапустите TikTok.</li><li>Включите Metra → Diagnostics → <code>Diagnostic tools</code> и воспроизведите ошибку.</li><li>Сохраните отчёт и отправьте его на Discord сервер вместе с описанием: что нажимали и что произошло.</li></ol>",
+     "<ol><li>Turn off the switch you enabled last in Metra and restart TikTok.</li><li>Turn on Metra → Diagnostics → <code>Diagnostic tools</code> and repeat the problem.</li><li>Save the report and send it to the Discord server with a description of what you tapped and what happened.</li></ol>"]],
+  ["problems",
+    ["Функция есть в каталоге, но в приложении её нет", "A feature is in the catalog but not in the app"],
+    ["<p>Часть функций привязана к конкретной версии TikTok и разделам настроек Metra. Посмотрите в названии раздела (Interface, App behavior, Comments and translation), а если не нашли, спросите на Discord сервере: мы уточним по вашей сборке.</p>",
+     "<p>Some features are tied to a specific TikTok version and to sections of the Metra settings. Check the section named in the catalog (Interface, App behavior, Comments and translation), and if you can’t find it, ask on the Discord server: we will check it against your build.</p>"]]
+];
+
+/* ====== Заметки к сборкам. Ключ: тег релиза на GitHub ====== */
+var NOTES = {
+  "1": [
+    ["База: TikTok 47.4.3, открытые патчи IcySymmetra v0.10.0 для Morphe.", "Based on TikTok 47.4.3 and the open IcySymmetra v0.10.0 patches for Morphe."],
+    ["124 патча: скачивание без водяного знака, режим призрака, фильтр ленты, приватность, комментарии.", "124 patches: downloads without a watermark, ghost mode, a feed filter, privacy and comment tools."],
+    ["Название Tik Tok Fugy и своя иконка, синий акцент, чёрная AMOLED-тема.", "The name Tik Tok Fugy and a custom icon, a blue accent and a black AMOLED theme."],
+    ["Включены выбор региона и пропуск первого запуска.", "Region switching and the first-launch skip are turned on."]
+  ]
+};
+
+(function () {
+  "use strict";
+
+  /* ---------- Утилиты ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  /* ---------- Язык ---------- */
+  var lang = store.get("fugy-lang");
+  if (lang !== "ru" && lang !== "en") {
+    lang = /^(ru|uk|be|kk)/i.test(navigator.language || "ru") ? "ru" : "en";
+  }
+  var li = function () { return lang === "ru" ? 0 : 1; };
+  var L = function (pair) { return pair[li()]; };
+  var T = function (key) { return UI[key][li()]; };
+
+  // Русский текст лежит в разметке: запоминаем его как оригинал
+  $$("[data-i18n]").forEach(function (el) { el.dataset.ru = el.textContent; });
+  $$("[data-i18n-ph]").forEach(function (el) { el.dataset.ru = el.getAttribute("placeholder"); });
+  $$("[data-i18n-alt]").forEach(function (el) { el.dataset.ru = el.getAttribute("alt"); });
+  var ruTitle = document.title;
+  var descMeta = $('meta[name="description"]');
+  var ruDesc = descMeta ? descMeta.getAttribute("content") : "";
+  var ENTITLE = "Tik Tok Fugy: a TikTok mod for Android";
+  var ENDESC = "Join the Tik Tok Fugy Discord server and download the app: downloads without a watermark, ghost mode, region switch, a clean feed.";
+
+  function applyStatic() {
+    root.lang = lang;
+    $$("[data-i18n]").forEach(function (el) {
+      var k = el.dataset.i18n;
+      el.textContent = lang === "ru" ? el.dataset.ru : (EN[k] != null ? EN[k] : el.dataset.ru);
     });
+    $$("[data-i18n-ph]").forEach(function (el) {
+      var k = el.dataset.i18nPh;
+      el.setAttribute("placeholder", lang === "ru" ? el.dataset.ru : EN[k]);
+    });
+    $$("[data-i18n-alt]").forEach(function (el) {
+      var k = el.dataset.i18nAlt;
+      el.setAttribute("alt", lang === "ru" ? el.dataset.ru : EN[k]);
+    });
+    document.title = lang === "ru" ? ruTitle : ENTITLE;
+    if (descMeta) descMeta.setAttribute("content", lang === "ru" ? ruDesc : ENDESC);
+    $("#lang").textContent = lang === "ru" ? "EN" : "RU";
+    $("#lang").setAttribute("aria-label", lang === "ru" ? "Switch to English" : "Переключить на русский");
+    $("#theme").setAttribute("aria-label", lang === "ru" ? "Сменить тему" : "Change theme");
+    $("#burger").setAttribute("aria-label", lang === "ru" ? "Меню" : "Menu");
+    $("#feat-tabs").setAttribute("aria-label", T("tabs"));
+  }
+
+  /* ---------- Тема ---------- */
+  var theme = store.get("fugy-theme");
+  if (theme !== "dark" && theme !== "light") {
+    theme = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  function applyTheme() {
+    root.setAttribute("data-theme", theme);
+    var m = $('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", theme === "dark" ? "#05060d" : "#f4f6fc");
+  }
+  applyTheme();
+
+  /* ---------- Возможности + телефон ---------- */
+  var featIdx = 0, featTimer = null, featPaused = false, featVisible = true, userTouched = false;
+  var tabsEl = $("#feat-tabs"), detailEl = $("#feat-detail"), screenEl = $("#screen");
+
+  function buildTabs() {
+    tabsEl.innerHTML = "";
+    FEATURES.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab";
+      b.id = "tab-" + f.id;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "feat-detail");
+      b.setAttribute("aria-selected", i === featIdx ? "true" : "false");
+      b.tabIndex = i === featIdx ? 0 : -1;
+      b.innerHTML = esc(L(f.n)) + "<i></i>";
+      b.addEventListener("click", function () { userTouched = true; selectFeature(i, true); });
+      b.addEventListener("keydown", function (e) {
+        var n = FEATURES.length, to = -1;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") to = (featIdx + 1) % n;
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = (featIdx - 1 + n) % n;
+        if (e.key === "Home") to = 0;
+        if (e.key === "End") to = n - 1;
+        if (to >= 0) { e.preventDefault(); userTouched = true; selectFeature(to, true); $("#tab-" + FEATURES[to].id).focus(); }
+      });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function renderDetail() {
+    var f = FEATURES[featIdx];
+    var num = (featIdx + 1 < 10 ? "0" : "") + (featIdx + 1) + " / 0" + FEATURES.length;
+    detailEl.setAttribute("aria-labelledby", "tab-" + f.id);
+    detailEl.innerHTML =
+      '<div class="feat-num">' + num + "</div>" +
+      "<h3>" + esc(L(f.n)) + "</h3>" +
+      "<p>" + esc(L(f.d)) + "</p>" +
+      "<ul>" + f.b[li()].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<div class="feat-where">' + esc(T("where")) + ": <b>" + esc(L(f.w)) + "</b></div>";
+  }
+
+  function renderPhone() {
+    var f = FEATURES[featIdx];
+    var colors = ["#2d7ff9", "#34c759", "#a855f7", "#ff9f0a", "#14b8a6"];
+    var rows = f.rows.map(function (r) {
+      var right = "";
+      if (r.t === "tg") right = '<span class="tg" data-on="' + r.v + '"></span>';
+      else if (r.t === "pill") right = '<span class="pill">' + esc(r.v) + "</span>";
+      else if (r.t === "sw") right = '<span class="sw">' + colors.map(function (c, i) { return '<u class="' + (i === r.v ? "sel" : "") + '" style="background:' + c + '"></u>'; }).join("") + "</span>";
+      return '<div class="s-row' + (r.hot ? " hot" : "") + '"><span>' + esc(L(r.l)) + "</span>" + right + "</div>";
+    }).join("");
+    screenEl.innerHTML =
+      '<div class="s-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>' + esc(T("phone_title")) + "</div>" +
+      '<div class="s-sub">' + esc(T("phone_sub")) + "</div>" +
+      '<div class="s-list">' + rows + "</div>" +
+      '<div class="s-foot">' + esc(T("phone_foot")) + "</div>";
+    // тумблеры включаются мягко, один раз после появления
+    var toggles = $$(".tg", screenEl);
+    requestAnimationFrame(function () {
+      setTimeout(function () { toggles.forEach(function (t) { if (t.dataset.on === "1") t.classList.add("on"); }); }, reduce ? 0 : 140);
+    });
+    // Если рядом лежит настоящий скриншот shot-<id>.webp, показываем его вместо схемы
+    var img = new Image();
+    img.className = "shot";
+    img.alt = "";
+    img.onload = function () { if (FEATURES[featIdx] === f) screenEl.appendChild(img); };
+    img.src = "shot-" + f.id + ".webp";
+  }
+
+  function selectFeature(i, manual) {
+    featIdx = i;
+    $$(".tab", tabsEl).forEach(function (t, k) {
+      var sel = k === i;
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+      t.tabIndex = sel ? 0 : -1;
+      t.classList.remove("run");
+      if (sel && !reduce && !userTouched) { void t.offsetWidth; t.classList.add("run"); }
+    });
+    var active = $$(".tab", tabsEl)[i];
+    if (manual && active && active.scrollIntoView && tabsEl.scrollWidth > tabsEl.clientWidth) {
+      var left = active.offsetLeft - (tabsEl.clientWidth - active.clientWidth) / 2;
+      tabsEl.scrollTo({ left: left, behavior: reduce ? "auto" : "smooth" });
+    }
+    renderDetail();
+    renderPhone();
+    scheduleAuto();
+  }
+
+  function scheduleAuto() {
+    clearTimeout(featTimer);
+    if (reduce || userTouched || featPaused || !featVisible) return;
+    featTimer = setTimeout(function () { selectFeature((featIdx + 1) % FEATURES.length, false); }, 6000);
+  }
+
+  /* ---------- Каталог ---------- */
+  var PAGE = 18;
+  var cat = { q: "", c: "all", shown: PAGE };
+  var catGrid = $("#cat-grid"), catMore = $("#cat-more"), catCount = $("#cat-count"), catFilters = $("#cat-filters");
+
+  function catName(c) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === c) return CATS[i][li() + 1]; return c; }
+
+  function buildCatFilters() {
+    var counts = { all: CATALOG.length };
+    CATALOG.forEach(function (it) { counts[it[0]] = (counts[it[0]] || 0) + 1; });
+    var html = '<button type="button" class="filter" data-c="all" aria-pressed="' + (cat.c === "all") + '">' + esc(T("all")) + " " + counts.all + "</button>";
+    CATS.forEach(function (c) {
+      html += '<button type="button" class="filter" data-c="' + c[0] + '" aria-pressed="' + (cat.c === c[0]) + '">' + esc(c[li() + 1]) + " " + (counts[c[0]] || 0) + "</button>";
+    });
+    catFilters.innerHTML = html;
+  }
+
+  function matches(it) {
+    if (cat.c !== "all" && it[0] !== cat.c) return false;
+    if (!cat.q) return true;
+    var hay = (it[1][0] + " " + it[1][1] + " " + it[2][0] + " " + it[2][1]).toLowerCase();
+    return cat.q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function renderCatalog() {
+    var all = CATALOG.filter(matches);
+    var list = all.slice(0, cat.shown);
+    if (!all.length) {
+      catGrid.innerHTML = '<div class="card empty" style="grid-column:1/-1">' + esc(T("nothing")) + "</div>";
+    } else {
+      catGrid.innerHTML = list.map(function (it) {
+        var m = it[3], badge = "";
+        if (m) badge = '<span class="badge ' + m + '">' + esc(T("b_" + m)) + "</span>";
+        return '<article class="card item"><h3>' + esc(L(it[1])) + "</h3><p>" + esc(L(it[2])) + "</p>" + badge + "</article>";
+      }).join("");
+    }
+    catCount.textContent = T("found") + ": " + all.length;
+    catMore.hidden = all.length <= cat.shown;
+  }
+
+  /* ---------- База знаний ---------- */
+  var kb = { q: "", c: "all" };
+  var kbList = $("#kb-list"), kbFilters = $("#kb-filters");
+
+  function kbTopic(c) { for (var i = 0; i < KB_TOPICS.length; i++) if (KB_TOPICS[i][0] === c) return KB_TOPICS[i][li() + 1]; return c; }
+
+  function buildKbFilters() {
+    var html = '<button type="button" class="filter" data-c="all" aria-pressed="' + (kb.c === "all") + '">' + esc(T("all")) + "</button>";
+    KB_TOPICS.forEach(function (t) {
+      html += '<button type="button" class="filter" data-c="' + t[0] + '" aria-pressed="' + (kb.c === t[0]) + '">' + esc(t[li() + 1]) + "</button>";
+    });
+    kbFilters.innerHTML = html;
+  }
+
+  function renderKb() {
+    var words = kb.q.split(/\s+/).filter(Boolean);
+    var res = KB.filter(function (it) {
+      if (kb.c !== "all" && it[0] !== kb.c) return false;
+      if (!words.length) return true;
+      var hay = (it[1][0] + " " + it[1][1] + " " + it[2][0].replace(/<[^>]+>/g, " ") + " " + it[2][1].replace(/<[^>]+>/g, " ")).toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) !== -1; });
+    });
+    if (!res.length) { kbList.innerHTML = '<div class="card empty">' + esc(T("nothing")) + "</div>"; return; }
+    var openAll = words.length > 0 && res.length <= 3;
+    kbList.innerHTML = res.map(function (it) {
+      return '<details class="card q"' + (openAll ? " open" : "") + "><summary><span>" + esc(L(it[1])) + '</span></summary><div class="a">' + L(it[2]) + "</div></details>";
+    }).join("");
+  }
+
+  /* ---------- Релизы GitHub ---------- */
+  var API = "https://api.github.com/repos/" + CFG.owner + "/" + CFG.repo + "/releases?per_page=12";
+  var REL = "https://github.com/" + CFG.owner + "/" + CFG.repo + "/releases";
+  var releases = null; // null: ещё не загружено, []: нет релизов
+
+  function mbOf(bytes) { return Math.round(bytes / 1048576); }
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString(lang === "ru" ? "ru-RU" : "en-US", { day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return ""; }
+  }
+  function apkOf(rel) {
+    return (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0] || null;
+  }
+  function latestRel() {
+    if (!releases) return null;
+    for (var i = 0; i < releases.length; i++) {
+      if (!releases[i].draft && apkOf(releases[i])) return releases[i];
+    }
+    return null;
+  }
+
+  function renderDownload() {
+    var rel = latestRel();
+    var apk = rel ? apkOf(rel) : null;
+    $$(".js-dl").forEach(function (a) {
+      if (apk) { a.href = apk.browser_download_url; a.setAttribute("download", apk.name); }
+      else { a.href = REL + "/latest"; }
+    });
+    $$(".js-meta").forEach(function (p) {
+      if (apk) p.textContent = (rel.name || rel.tag_name) + ", " + mbOf(apk.size) + " " + T("mb");
+      else p.textContent = releases === null ? "" : T("open_page");
+    });
+    $$(".js-size").forEach(function (b) { b.textContent = mbOf(apk ? apk.size : CFG.build1.size) + " " + T("mb"); });
+    $$(".js-build").forEach(function (b) { b.textContent = rel ? (rel.name || rel.tag_name) : "Build 1"; });
+
+    // Контрольная сумма: GitHub отдаёт digest вида "sha256:…", иначе берём проверенное значение Build 1
+    var hash = CFG.build1.sha256, label = apk ? apk.name : "tiktok-fugy-v47.4.3-all.apk";
+    if (apk && apk.digest && /^sha256:/i.test(apk.digest)) hash = apk.digest.replace(/^sha256:/i, "");
+    $("#hash-file").textContent = hash;
+    var tag = rel ? (rel.name || rel.tag_name) : "Build 1";
+    var p = $("#v-file-for");
+    if (p) p.textContent = lang === "ru" ? "Для сборки " + tag + ", " + label + "." : "For build " + tag + ", " + label + ".";
+  }
+
+  function renderTimeline() {
+    var box = $("#timeline");
+    var items = [];
+    if (releases && releases.length) {
+      var shown = releases.filter(function (r) { return !r.draft; });
+      var first = true;
+      shown.forEach(function (r) {
+        var apk = apkOf(r);
+        items.push({
+          name: r.name || r.tag_name, tag: r.tag_name, date: r.published_at,
+          size: apk ? apk.size : 0, url: apk ? apk.browser_download_url : r.html_url, page: r.html_url,
+          dl: apk ? apk.download_count : 0, latest: first && !!apk
+        });
+        if (apk) first = false;
+      });
+    }
+    if (!items.length) {
+      items.push({ name: "Build 1", tag: "1", date: "", size: CFG.build1.size, url: REL + "/latest", page: REL, dl: 0, latest: true });
+    }
+    box.innerHTML = items.map(function (it) {
+      var notes = NOTES[it.tag];
+      var list = notes ? "<ul>" + notes.map(function (n) { return "<li>" + esc(L(n)) + "</li>"; }).join("") + "</ul>" : "<p style=\"margin-top:12px;color:var(--mute)\">" + esc(T("auto_build")) + "</p>";
+      var meta = [];
+      if (it.size) meta.push(mbOf(it.size) + " " + T("mb"));
+      if (it.dl) meta.push(T("downloads") + ": " + it.dl);
+      return '<article class="card rel">' +
+        '<div class="rel-top"><h3>' + esc(it.name) + "</h3>" + (it.latest ? '<span class="tag">' + esc(T("latest")) + "</span>" : "") +
+        (it.date ? "<time datetime=\"" + esc(it.date) + '">' + esc(fmtDate(it.date)) + "</time>" : "") + "</div>" +
+        list +
+        '<div class="rel-foot"><a class="btn btn-primary btn-sm" href="' + esc(it.url) + '" rel="noopener">' + esc(T("download")) + (meta.length ? " · " + esc(meta.join(" · ")) : "") + '</a>' +
+        '<a class="btn btn-ghost btn-sm" href="' + esc(it.page) + '" target="_blank" rel="noopener">' + esc(T("details")) + "</a></div></article>";
+    }).join("");
+  }
+
+  function loadReleases() {
+    if (!window.fetch) { releases = []; renderDownload(); renderTimeline(); return; }
+    fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); })
+      .then(function (j) { releases = Array.isArray(j) ? j : []; })
+      .catch(function () { releases = []; })
+      .then(function () { renderDownload(); renderTimeline(); });
+  }
+
+  /* ---------- Общая перерисовка ---------- */
+  function renderAll() {
+    applyStatic();
+    buildTabs();
+    renderDetail();
+    renderPhone();
+    buildCatFilters();
+    renderCatalog();
+    buildKbFilters();
+    renderKb();
+    renderDownload();
+    renderTimeline();
+    $$("#feat-tabs .tab")[featIdx].setAttribute("aria-selected", "true");
+  }
+
+  /* ---------- События ---------- */
+  $("#lang").addEventListener("click", function () {
+    lang = lang === "ru" ? "en" : "ru";
+    store.set("fugy-lang", lang);
+    renderAll();
+    var t = $$(".tab", tabsEl)[featIdx];
+    if (t && !reduce && !userTouched) { t.classList.add("run"); }
+  });
+  $("#theme").addEventListener("click", function () {
+    theme = theme === "dark" ? "light" : "dark";
+    store.set("fugy-theme", theme);
+    applyTheme();
+  });
+
+  var burger = $("#burger"), menu = $("#menu");
+  function closeMenu() { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+  burger.addEventListener("click", function () {
+    var open = !menu.classList.contains("open");
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") closeMenu(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+
+  $("#cat-q").addEventListener("input", function (e) { cat.q = e.target.value.trim().toLowerCase(); cat.shown = PAGE; renderCatalog(); });
+  catFilters.addEventListener("click", function (e) {
+    var b = e.target.closest(".filter"); if (!b) return;
+    cat.c = b.dataset.c; cat.shown = PAGE; buildCatFilters(); renderCatalog();
+  });
+  catMore.addEventListener("click", function () { cat.shown += PAGE; renderCatalog(); });
+
+  $("#kb-q").addEventListener("input", function (e) { kb.q = e.target.value.trim().toLowerCase(); renderKb(); });
+  kbFilters.addEventListener("click", function (e) {
+    var b = e.target.closest(".filter"); if (!b) return;
+    kb.c = b.dataset.c; buildKbFilters(); renderKb();
+  });
+
+  // Копирование контрольных сумм
+  var toast = $("#toast"), toastT = null;
+  function showToast(msg) {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? ok() : fail(); } catch (e) { fail(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  $$("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = $("#" + b.dataset.copy).textContent.trim();
+      copyText(text).then(function () { showToast(T("copied")); }, function () {});
+    });
+  });
+
+  // Прогресс прокрутки
+  var bar = $("#progress"), ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")";
+      ticking = false;
+    });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Появление блоков, подсветка раздела и пауза автопоказа
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    $$(".reveal").forEach(function (el) { io.observe(el); });
+
+    var ids = ["features", "catalog", "install", "updates", "kb", "about"];
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        $$("#links a").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id ? "true" : "false"); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+
+    var fv = new IntersectionObserver(function (entries) {
+      featVisible = entries[0].isIntersecting; scheduleAuto();
+    }, { threshold: 0.25 });
+    fv.observe($("#features"));
+  } else {
+    $$(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+  document.addEventListener("visibilitychange", function () { featPaused = document.hidden; scheduleAuto(); });
+  $(".feat").addEventListener("mouseenter", function () { featPaused = true; clearTimeout(featTimer); });
+  $(".feat").addEventListener("mouseleave", function () { featPaused = false; scheduleAuto(); });
+
+  /* ---------- Старт ---------- */
+  renderAll();
+  var firstTab = $$(".tab", tabsEl)[0];
+  if (firstTab && !reduce) firstTab.classList.add("run");
+  scheduleAuto();
+  loadReleases();
+})();
+
 </script>
 </body>
 </html>
